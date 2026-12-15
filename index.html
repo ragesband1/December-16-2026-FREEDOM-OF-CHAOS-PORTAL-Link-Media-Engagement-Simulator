@@ -1,0 +1,2865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport & Metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FREEDOM OF CHAOS PORTAL — Link & Media Engagement Simulator</title>
+
+  <!-- Bootstrap 5 CSS & JS (with popper) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            chaos: {
+              ocean: '#00ffaa',
+              cyan: '#00e5ff',
+              violet: '#9d4edd',
+              magenta: '#ff2a85',
+              gold: '#ffd166',
+              dark: '#060913',
+              panel: 'rgba(13, 19, 38, 0.78)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       CORE THEME & AURORA BOREALIS + HAME HAME WAVE ANIMATION CHAMBERS
+       ===================================================================== */
+    :root {
+      --ocean-glow: #00ffaa;
+      --cyan-glow: #00e5ff;
+      --violet-glow: #9d4edd;
+      --magenta-glow: #ff2a85;
+      --gold-glow: #ffd166;
+      --bg-deep: #050811;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    /* Aurora Borealis Sky Backdrop */
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 15%, rgba(0, 255, 170, 0.12), transparent 45%),
+                  radial-gradient(circle at 80% 20%, rgba(157, 78, 221, 0.16), transparent 50%),
+                  radial-gradient(circle at 50% 85%, rgba(0, 229, 255, 0.11), transparent 55%),
+                  #050811;
+    }
+
+    .aurora-ribbon {
+      position: absolute;
+      width: 160%;
+      height: 55vh;
+      left: -30%;
+      filter: blur(55px);
+      opacity: 0.55;
+      mix-blend-mode: screen;
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-ribbon-1 {
+      top: -10%;
+      background: linear-gradient(90deg, transparent, #00ffaa, #00e5ff, #38bdf8, transparent);
+      animation-duration: 16s;
+    }
+
+    .aurora-ribbon-2 {
+      top: 12%;
+      background: linear-gradient(90deg, transparent, #9d4edd, #ff2a85, #00ffaa, transparent);
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
+
+    .aurora-ribbon-3 {
+      bottom: -15%;
+      background: linear-gradient(90deg, transparent, #00e5ff, #ffd166, #00ffaa, transparent);
+      animation-duration: 25s;
+      animation-delay: -9s;
+    }
+
+    @keyframes auroraDrift {
+      0% {
+        transform: translate3d(-4%, -2%, 0) rotate(-3deg) scaleY(1);
+      }
+      50% {
+        transform: translate3d(4%, 3%, 0) rotate(2deg) scaleY(1.25);
+      }
+      100% {
+        transform: translate3d(-2%, -4%, 0) rotate(-1.5deg) scaleY(0.95);
+      }
+    }
+
+    /* Hame Hame Wave Energy Chamber Dividers & Banners */
+    .hame-wave-chamber {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(0, 255, 170, 0.35);
+      background: linear-gradient(120deg, rgba(0, 255, 170, 0.12), rgba(0, 229, 255, 0.14), rgba(157, 78, 221, 0.16), rgba(255, 42, 133, 0.12));
+      box-shadow: 0 0 28px rgba(0, 255, 170, 0.18), inset 0 0 24px rgba(0, 229, 255, 0.12);
+    }
+
+    .hame-wave-beam {
+      position: relative;
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00ffaa, #00e5ff, #3b82f6, #a855f7, #ff2a85, #ffd166, #00ffaa);
+      background-size: 300% 100%;
+      animation: hameWaveFlow 3.5s linear infinite, hameWavePulse 2s ease-in-out infinite alternate;
+      box-shadow: 0 0 16px #00ffaa, 0 0 32px #00e5ff, 0 0 46px rgba(157, 78, 221, 0.7);
+    }
+
+    .hame-wave-orb {
+      position: absolute;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #00ffaa 35%, #00e5ff 68%, #7c3aed 100%);
+      box-shadow: 0 0 24px #00ffaa, 0 0 48px #00e5ff, inset 0 0 12px #ffffff;
+      animation: orbCharge 1.8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes hameWaveFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    @keyframes hameWavePulse {
+      0% { transform: scaleY(0.8); opacity: 0.85; }
+      100% { transform: scaleY(1.35); opacity: 1; }
+    }
+
+    @keyframes orbCharge {
+      0% { transform: translateY(-50%) scale(0.92); filter: hue-rotate(0deg); }
+      100% { transform: translateY(-50%) scale(1.12); filter: hue-rotate(65deg); }
+    }
+
+    /* =====================================================================
+       HOVER GLOW BUTTONS (2s AND 5s EASE TRANSITIONS)
+       ===================================================================== */
+    .glow-btn-2s {
+      transition: all 2s ease !important;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-btn-2s:hover {
+      box-shadow: 0 0 24px rgba(0, 255, 170, 0.85), 0 0 48px rgba(0, 229, 255, 0.65), inset 0 0 14px rgba(255, 255, 255, 0.45) !important;
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.12);
+    }
+
+    .glow-btn-5s {
+      transition: all 5s ease !important;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-btn-5s:hover {
+      box-shadow: 0 0 32px rgba(255, 42, 133, 0.85), 0 0 60px rgba(0, 255, 170, 0.7), 0 0 85px rgba(0, 229, 255, 0.55) !important;
+      transform: translateY(-3px) scale(1.03);
+      background: linear-gradient(135deg, #00ffaa, #00e5ff, #a855f7, #ff2a85) !important;
+      color: #050811 !important;
+    }
+
+    /* =====================================================================
+       GLASSMORPHISM & UI VR CARDS
+       ===================================================================== */
+    .chaos-glass {
+      background: rgba(11, 17, 34, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 1.25rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .vr-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 26, 52, 0.85), rgba(8, 12, 26, 0.92));
+      border: 1px solid rgba(0, 255, 170, 0.28);
+      border-radius: 1.35rem;
+      padding: 1.5rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .vr-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 1.35rem;
+      padding: 1px;
+      background: linear-gradient(120deg, rgba(0, 255, 170, 0.6), rgba(0, 229, 255, 0.2), rgba(255, 42, 133, 0.55));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .vr-card:hover {
+      transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+      border-color: rgba(0, 255, 170, 0.75);
+      box-shadow: 0 20px 50px rgba(0, 255, 170, 0.18), 0 0 30px rgba(0, 229, 255, 0.16);
+    }
+
+    /* =====================================================================
+       SPARKLER (LUSIS) & FIREWORKS OVERLAY CANVAS
+       ===================================================================== */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060a14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00ffaa, #00e5ff, #9d4edd);
+      border-radius: 999px;
+    }
+
+    /* Pulse badge for live simulation */
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #00ffaa;
+      box-shadow: 0 0 10px #00ffaa;
+      display: inline-block;
+      animation: livePulse 1.1s infinite alternate;
+    }
+
+    @keyframes livePulse {
+      0% { transform: scale(0.85); opacity: 0.65; }
+      100% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Equalizer bars for Chaos Beats */
+    .eq-bar {
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #00ffaa, #00e5ff, #ff2a85);
+      animation: eqBounce 0.85s ease-in-out infinite alternate;
+    }
+    .eq-bar.paused {
+      animation-play-state: paused;
+      height: 5px;
+    }
+    @keyframes eqBounce {
+      0% { height: 5px; }
+      100% { height: 22px; }
+    }
+
+    /* Modal backdrop polish */
+    .modal-content {
+      background: rgba(9, 14, 29, 0.96) !important;
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 255, 170, 0.35) !important;
+      color: #f1f5f9 !important;
+      border-radius: 1.25rem !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Aurora Borealis Animated Sky -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-ribbon aurora-ribbon-1"></div>
+    <div class="aurora-ribbon aurora-ribbon-2"></div>
+    <div class="aurora-ribbon aurora-ribbon-3"></div>
+  </div>
+
+  <!-- Sparkler (Lusis) & Fireworks FX Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- =====================================================================
+       RESPONSIVE NAVBAR (BOOTSTRAP 5 + TAILWIND CSS)
+       ===================================================================== -->
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top chaos-glass rounded-0 border-top-0 border-start-0 border-end-0 px-3 py-2" style="z-index: 1040;">
+    <div class="container-fluid max-w-[1440px] mx-auto">
+      <a class="navbar-brand flex items-center gap-2.5 font-display font-bold tracking-tight text-base sm:text-lg" href="#top-hero">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-fuchsia-500 text-slate-950 font-black shadow-lg">
+          ⚡
+        </span>
+        <span>
+          <span class="text-emerald-300">FREEDOM OF CHAOS</span>
+          <span class="hidden sm:inline text-cyan-300 text-xs font-semibold uppercase tracking-wider ml-1.5 px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30">Portal</span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler border-emerald-400/40" type="button" data-bs-toggle="collapse" data-bs-target="#chaosNavbar" aria-controls="chaosNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="chaosNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 gap-1 text-sm font-medium">
+          <li class="nav-item"><a class="nav-link text-slate-200 hover:text-emerald-300 px-2.5" href="#generator-hub">Generate Portal</a></li>
+          <li class="nav-item"><a class="nav-link text-slate-200 hover:text-emerald-300 px-2.5" href="#vr-showcase">VR & Carousel</a></li>
+          <li class="nav-item"><a class="nav-link text-slate-200 hover:text-emerald-300 px-2.5" href="#profile-hub">Profiles & Accounts</a></li>
+          <li class="nav-item"><a class="nav-link text-slate-200 hover:text-emerald-300 px-2.5" href="#history-section">History List</a></li>
+          <li class="nav-item"><a class="nav-link text-slate-200 hover:text-emerald-300 px-2.5" href="#hundred-network">100 Accounts</a></li>
+          <li class="nav-item"><a class="nav-link text-slate-200 hover:text-emerald-300 px-2.5" href="#audit-log-section">Evidence Log</a></li>
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Active Profile Switcher Pill -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-400/40 text-xs">
+            <span class="live-dot"></span>
+            <span class="text-slate-400">Active:</span>
+            <select id="navbar-profile-select" class="bg-transparent text-emerald-300 font-bold focus:outline-none cursor-pointer max-w-[160px]" aria-label="Switch Active Profile"></select>
+          </div>
+
+          <!-- Create Profile Modal Button -->
+          <button type="button" onclick="openCreateProfileModal()" class="btn btn-sm rounded-full px-3.5 py-1.5 font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-300 border-0 glow-btn-2s">
+            + Create Profile
+          </button>
+
+          <!-- AI Voice & Sound Mute/Unmute Toggle -->
+          <button id="toggle-sound-btn" type="button" onclick="toggleSoundAndVoice()" class="btn btn-sm rounded-full px-3 py-1.5 font-semibold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40 hover:bg-fuchsia-500/30">
+            🔊 AI Voice: ON
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       CHAOS BEATS & AI VOICE ANNOUNCER BAR (MUSIC & SOUND CHAMBER)
+       ===================================================================== -->
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3">
+    <div class="chaos-glass px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-cyan-400/25">
+      <div class="flex items-center gap-3">
+        <button id="beat-play-btn" type="button" onclick="toggleChaosBeats()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow hover:brightness-110 transition">
+          ▶ Play Chaos Beat
+        </button>
+        <div class="flex items-end gap-1 h-6" aria-hidden="true">
+          <span class="eq-bar paused" style="animation-delay: 0s;"></span>
+          <span class="eq-bar paused" style="animation-delay: 0.15s;"></span>
+          <span class="eq-bar paused" style="animation-delay: 0.3s;"></span>
+          <span class="eq-bar paused" style="animation-delay: 0.45s;"></span>
+          <span class="eq-bar paused" style="animation-delay: 0.6s;"></span>
+        </div>
+        <div class="text-xs sm:text-sm">
+          <span class="font-bold text-cyan-300">🎵 Chaos Synth & Beat Chamber:</span>
+          <span id="beat-track-label" class="text-slate-300">Aurora Bassline — 128 BPM (WebAudio Synth)</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="ai-voice-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-semibold">
+          🎙️ AI Voice Ready (Male / Female / Asian)
+        </span>
+        <button type="button" onclick="announcePortalManifesto()" class="px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 font-semibold transition">
+          🗣️ Speak Chaos Rules
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HERO SECTION & HAME HAME WAVE CHAMBER
+       ===================================================================== -->
+  <header id="top-hero" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-5 pb-4">
+    <div class="chaos-glass p-5 sm:p-8 lg:p-10 relative overflow-hidden border-emerald-400/30">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+            <span class="live-dot"></span>
+            Zero Password • Open Freedom of Chaos • Permanent Lifetime Simulation
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-3">
+            <span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-fuchsia-400 bg-clip-text text-transparent">
+              FREEDOM OF CHAOS PORTAL
+            </span>
+          </h1>
+
+          <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl mb-4">
+            Create your Chaos account in seconds with <strong>no password needed</strong>, paste any link (photos, videos, screenshots, software, apps, or future apps) or upload any file (<code>.jpg</code>, <code>.mp4</code>, screenshots, <code>.docx</code> Word docs, PDFs, and more), and click <strong>Generate</strong>. Your post immediately ranks on your timeline with a live engagement portal below—boosting <strong>likes, shares, comments, views, and subscribers</strong> every second, minute, and hour <strong>permanently for life</strong>. It never resets from scratch, never decreases, and has no delete button—even offline, after page refresh, or days later.
+          </p>
+
+          <!-- Hame Hame Wave Chamber inside Hero -->
+          <div class="hame-wave-chamber p-3.5 sm:p-4 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-2 pr-16">
+              <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">
+                🌊 Hame Hame Wave Energy Chamber — Ocean Neon & Rainbow Surge
+              </span>
+              <span class="text-xs font-mono text-cyan-200 hidden sm:inline">LIFETIME LOCK: ACTIVE</span>
+            </div>
+            <div class="hame-wave-beam"></div>
+            <div class="hame-wave-orb" title="Hame Hame Energy Orb"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#generator-hub" onclick="triggerFireworksAtViewportCenter()" class="btn px-5 py-2.5 rounded-full font-bold text-slate-950 bg-gradient-to-r from-emerald-400 via-cyan-300 to-sky-400 border-0 glow-btn-2s">
+              🚀 Paste Link / Upload & Generate Now
+            </a>
+            <button type="button" onclick="openCreateProfileModal()" class="btn px-5 py-2.5 rounded-full font-bold text-white bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 border border-fuchsia-300/30 glow-btn-5s">
+              ✨ Add / Create Chaos Profile
+            </button>
+            <a href="#hundred-network" class="btn px-4 py-2.5 rounded-full font-semibold text-cyan-200 bg-slate-900/80 border border-cyan-400/40 hover:bg-slate-800 transition">
+              🌐 100 Accounts & Future Apps
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Summary Card -->
+        <div class="col-lg-4">
+          <div class="vr-card h-full flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between text-xs text-cyan-300 font-bold uppercase tracking-wider mb-2">
+                <span>📡 Real-Time Chaos Telemetry</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">ALWAYS UP</span>
+              </div>
+              <div id="hero-active-account-card" class="p-3 rounded-xl bg-slate-950/75 border border-slate-700/70 mb-3">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-center">
+                <div class="p-2.5 rounded-xl bg-slate-900/85 border border-emerald-400/25">
+                  <div class="text-[11px] text-slate-400 uppercase">Total Portal Views</div>
+                  <div id="hero-total-views" class="font-mono font-extrabold text-sm sm:text-base text-emerald-300 mt-0.5">0</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900/85 border border-cyan-400/25">
+                  <div class="text-[11px] text-slate-400 uppercase">Total Likes</div>
+                  <div id="hero-total-likes" class="font-mono font-extrabold text-sm sm:text-base text-cyan-300 mt-0.5">0</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900/85 border border-fuchsia-400/25">
+                  <div class="text-[11px] text-slate-400 uppercase">Published Items</div>
+                  <div id="hero-total-posts" class="font-mono font-extrabold text-sm sm:text-base text-fuchsia-300 mt-0.5">0</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900/85 border border-amber-400/25">
+                  <div class="text-[11px] text-slate-400 uppercase">Network Accounts</div>
+                  <div id="hero-total-accounts" class="font-mono font-extrabold text-sm sm:text-base text-amber-300 mt-0.5">100+</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2.5 flex items-center justify-between">
+              <span>Current Timestamp:</span>
+              <span id="live-clock-readout" class="font-mono text-emerald-300"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN GENERATOR HUB + INSTANT ENGAGEMENT PORTAL BELOW
+       ===================================================================== -->
+  <main id="generator-hub" class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 space-y-6">
+
+    <!-- Copy-Paste Link & File Upload Generator Card -->
+    <section class="chaos-glass p-5 sm:p-7 border-cyan-400/35">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+            <span>🔗📂 Copy-Paste Link + Any File Uploader & Instant Portal Generator</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            Paste any URL (photos, videos, screenshots, software, apps, future apps) and/or attach files (photos, videos, screenshots, <code>.docx</code> Word docs, PDFs, audio, code, etc.). Click <strong>Generate</strong> to post immediately to your active profile and open the live Engagement Portal right below.
+          </p>
+        </div>
+        <div class="text-xs font-mono px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          NO PASSWORD • PERMANENT LIFETIME
+        </div>
+      </div>
+
+      <form id="generate-portal-form" onsubmit="handleGenerateSubmit(event)" class="space-y-4">
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label for="input-link-url" class="form-label text-xs font-bold uppercase tracking-wider text-cyan-300">
+              1. Copy-Paste Any Link (Photo, Video, Screenshot, Software, App, Future App)
+            </label>
+            <input
+              id="input-link-url"
+              type="text"
+              class="form-control bg-slate-950/90 text-white border-slate-700 focus:border-emerald-400 focus:ring-emerald-400 rounded-xl py-2.5 px-3.5 text-sm"
+              placeholder="e.g. https://chaos-apps.io/nextgen-synth-2027 or https://media.example.com/screenshot.png"
+            />
+          </div>
+
+          <div class="col-lg-6">
+            <label for="input-post-title" class="form-label text-xs font-bold uppercase tracking-wider text-emerald-300">
+              2. Title / Caption / Software or Music Tag (Optional)
+            </label>
+            <input
+              id="input-post-title"
+              type="text"
+              class="form-control bg-slate-950/90 text-white border-slate-700 focus:border-emerald-400 focus:ring-emerald-400 rounded-xl py-2.5 px-3.5 text-sm"
+              placeholder="e.g. Neon Wave Beat Drop + Screenshot Proof + Future App Build"
+            />
+          </div>
+        </div>
+
+        <!-- File Upload Zone (Supports Photos, Videos, Screenshots, DOCX, PDF, Any File) -->
+        <div class="p-4 rounded-2xl bg-slate-950/75 border border-dashed border-cyan-400/50 hover:border-emerald-400 transition">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <label for="input-file-upload" class="text-xs sm:text-sm font-bold text-emerald-300 block cursor-pointer">
+                3. Upload Any File — Photos, Videos, Screenshots, DOCX Word Docs, PDFs, Archives, Anything!
+              </label>
+              <span class="text-xs text-slate-400">
+                Multiple files supported. Media previews & document metadata are saved locally so your post stays rich even offline.
+              </span>
+            </div>
+            <input
+              id="input-file-upload"
+              type="file"
+              multiple
+              accept="image/*,video/*,audio/*,.doc,.docx,.pdf,.txt,.csv,.json,.zip,.rar,.7z,.apk,.exe,.ppt,.pptx,.xls,.xlsx,*"
+              onchange="handleFileSelection(event)"
+              class="form-control form-control-sm bg-slate-900 text-slate-200 border-slate-700 max-w-md rounded-xl"
+            />
+          </div>
+
+          <!-- Selected Files Preview Strip -->
+          <div id="selected-files-preview" class="mt-3 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Action Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+            <span>Posting as:</span>
+            <span id="form-active-profile-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-bold"></span>
+            <button type="button" onclick="fillSampleChaosPayload()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-400/30 font-semibold transition">
+              ⚡ Quick Fill Sample Link
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="btn px-6 py-3 rounded-full font-display font-extrabold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-emerald-400 via-cyan-300 to-fuchsia-400 border-0 glow-btn-2s shadow-lg"
+          >
+            🔥 GENERATE & LAUNCH LIVE PORTAL BELOW
+          </button>
+        </div>
+      </form>
+
+      <!-- Inline Status / Feedback Alert Box (Never uses alert() or confirm()) -->
+      <div id="generator-status-box" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-medium"></div>
+    </section>
+
+    <!-- =====================================================================
+         ACTIVE ENGAGEMENT PORTAL (RENDERS DIRECTLY BELOW WHEN GENERATED)
+         ===================================================================== -->
+    <section id="active-engagement-portal" class="chaos-glass p-5 sm:p-7 border-emerald-400/45">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="live-dot"></span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white m-0">
+            Live Engagement Portal & SocialBlade Investment Era
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="portal-post-selector" class="text-xs text-slate-400 font-semibold">Inspect Generated Post:</label>
+          <select id="portal-post-selector" onchange="selectPortalPost(this.value)" class="form-select form-select-sm bg-slate-900 text-emerald-300 border-emerald-400/40 rounded-xl font-semibold max-w-xs sm:max-w-md"></select>
+        </div>
+      </div>
+
+      <div id="portal-workspace-container">
+        <!-- Dynamically rendered active portal view -->
+      </div>
+    </section>
+
+    <!-- Hame Hame Wave Divider Chamber -->
+    <div class="hame-wave-chamber px-4 py-3">
+      <div class="flex items-center justify-between text-xs font-bold text-cyan-200 mb-1.5 pr-16">
+        <span>⚡ HAME HAME WAVE CHAMBER — INFINITE ENGAGEMENT & AI FACE REVEALER STREAM</span>
+        <span class="text-emerald-300">ZERO RESET • ZERO DELETE</span>
+      </div>
+      <div class="hame-wave-beam"></div>
+      <div class="hame-wave-orb"></div>
+    </div>
+
+    <!-- =====================================================================
+         UI VR CARDS & INTERACTIVE CAROUSEL SHOWCASE
+         ===================================================================== -->
+    <section id="vr-showcase" class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            🕶️ UI VR Cards & Interactive Chaos Carousel
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Explore the core pillars of Freedom of Chaos: lifetime engagement boosters, AI Face Revealer reactors, SocialBlade-style Investment Era curves, and the 100-Account future app grid.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 UI VR Cards -->
+      <div class="row g-4">
+        <div class="col-md-6 col-xl-3">
+          <div class="vr-card h-full">
+            <div class="text-2xl mb-2">♾️</div>
+            <h3 class="font-display font-bold text-lg text-emerald-300 mb-1.5">Lifetime Climb Engine</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Likes, shares, comments, views, and subscribers climb every second, minute, and hour using real-time timestamps. Never drops or resets to zero.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="vr-card h-full">
+            <div class="text-2xl mb-2">🧠🎭</div>
+            <h3 class="font-display font-bold text-lg text-cyan-300 mb-1.5">AI Face Revealer Reactors</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Every post spawns realistic AI Face Revealer profiles in comments, feeds, and news. Click any reactor to inspect their full profile and background.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="vr-card h-full">
+            <div class="text-2xl mb-2">📈🚀</div>
+            <h3 class="font-display font-bold text-lg text-fuchsia-300 mb-1.5">SocialBlade Investment Era</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Watch your momentum & valuation curve rise like a SocialBlade growth trajectory across every era, with full exact numeric metrics.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="vr-card h-full">
+            <div class="text-2xl mb-2">🌐🔮</div>
+            <h3 class="font-display font-bold text-lg text-amber-300 mb-1.5">100 Accounts & Future Apps</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              100 accounts across existing and future apps that haven't even launched yet—all generating non-stop engagement alongside your personal profile.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap 5 Interactive Carousel -->
+      <div id="chaosCarousel" class="carousel slide chaos-glass overflow-hidden border-violet-400/35" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#chaosCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#chaosCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#chaosCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active p-5 sm:p-8">
+            <div class="row align-items-center g-4">
+              <div class="col-md-8">
+                <span class="badge bg-emerald-400 text-slate-950 font-bold mb-2">SLIDE 01 • UNRESTRICTED FREEDOM OF CHAOS</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                  No Passwords. No Deletion. Permanent Timestamps.
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200 mb-3">
+                  Create an account with zero password friction, drop any link or file (photos, videos, screenshots, DOCX Word documents, apps), and let your engagement stay locked upward forever—even when offline or returning days later.
+                </p>
+                <button type="button" onclick="announceCarouselSlide(1)" class="btn btn-sm rounded-full px-4 py-1.5 bg-emerald-400 text-slate-950 font-bold glow-btn-2s">
+                  🔊 AI Voice Announce Slide 1
+                </button>
+              </div>
+              <div class="col-md-4 text-center">
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-cyan-500/20 to-fuchsia-500/20 border border-emerald-400/40">
+                  <div class="text-4xl mb-2">🌌⚡🌊</div>
+                  <div class="font-mono text-xs text-emerald-300">AURORA + HAME HAME CHAMBER</div>
+                  <div class="font-display font-bold text-lg text-white mt-1">100% PERMANENT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item p-5 sm:p-8">
+            <div class="row align-items-center g-4">
+              <div class="col-md-8">
+                <span class="badge bg-cyan-400 text-slate-950 font-bold mb-2">SLIDE 02 • AI FACE REVEALER & REAL PROFILES</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                  Automatic AI Face Revealer Portraits on Every Reaction
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200 mb-3">
+                  Every time you generate a link or upload media, AI Face Revealer reactors appear in comments, feeds, and news. Click any reactor to view their detailed profile, background story, platform handle, and real-time reaction stream.
+                </p>
+                <button type="button" onclick="announceCarouselSlide(2)" class="btn btn-sm rounded-full px-4 py-1.5 bg-cyan-400 text-slate-950 font-bold glow-btn-2s">
+                  🔊 AI Voice Announce Slide 2
+                </button>
+              </div>
+              <div class="col-md-4 text-center">
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-purple-500/20 border border-cyan-400/40">
+                  <div class="text-4xl mb-2">🎭🔍📰</div>
+                  <div class="font-mono text-xs text-cyan-300">COMMENTS • FEEDS • NEWS</div>
+                  <div class="font-display font-bold text-lg text-white mt-1">INSTANT PROFILE INSPECT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item p-5 sm:p-8">
+            <div class="row align-items-center g-4">
+              <div class="col-md-8">
+                <span class="badge bg-fuchsia-400 text-slate-950 font-bold mb-2">SLIDE 03 • 100 ACCOUNTS & FUTURE APPS</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                  All Apps & Yet-to-Exist Future Apps Climbing Together
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200 mb-3">
+                  Browse the full Account List to spot your own profile alongside 100 network accounts spanning current software and future apps that haven't even been released yet—every single one compounding continuously.
+                </p>
+                <button type="button" onclick="announceCarouselSlide(3)" class="btn btn-sm rounded-full px-4 py-1.5 bg-fuchsia-400 text-slate-950 font-bold glow-btn-2s">
+                  🔊 AI Voice Announce Slide 3
+                </button>
+              </div>
+              <div class="col-md-4 text-center">
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-fuchsia-500/20 via-rose-500/20 to-amber-500/20 border border-fuchsia-400/40">
+                  <div class="text-4xl mb-2">🌐🚀📈</div>
+                  <div class="font-mono text-xs text-fuchsia-300">100 NETWORK ACCOUNTS</div>
+                  <div class="font-display font-bold text-lg text-white mt-1">SOCIALBLADE ERA GRAPH</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#chaosCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#chaosCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CREATE PROFILE & ACCOUNT LIST (FIND YOUR ACCOUNT VS OTHER ACCOUNTS)
+         ===================================================================== -->
+    <section id="profile-hub" class="chaos-glass p-5 sm:p-7 border-emerald-400/30">
+      <div class="row g-4">
+        <!-- Create / Add Profile Form -->
+        <div class="col-lg-5">
+          <div class="vr-card h-full">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-300 mb-1">
+              👤 Add / Create Chaos Profile
+            </h2>
+            <p class="text-xs text-slate-300 mb-3">
+              Create your profile in Freedom of Chaos. <strong>No password required.</strong> Switch between your accounts anytime and spot yours in the Account List.
+            </p>
+
+            <form id="inline-create-profile-form" onsubmit="handleCreateProfileForm(event, 'inline')" class="space-y-3">
+              <div>
+                <label class="form-label text-xs font-bold text-slate-200">Display Name *</label>
+                <input id="inline-prof-name" type="text" required class="form-control form-control-sm bg-slate-950/90 text-white border-slate-700 rounded-xl py-2" placeholder="e.g. Chaos Maestro VX" />
+              </div>
+
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <label class="form-label text-xs font-bold text-slate-200">@Handle *</label>
+                  <input id="inline-prof-handle" type="text" required class="form-control form-control-sm bg-slate-950/90 text-white border-slate-700 rounded-xl py-2" placeholder="e.g. @chaosmaestro" />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label text-xs font-bold text-slate-200">Music / App Niche</label>
+                  <input id="inline-prof-niche" type="text" class="form-control form-control-sm bg-slate-950/90 text-white border-slate-700 rounded-xl py-2" placeholder="e.g. Hyper Synth & Future Apps" />
+                </div>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <label class="form-label text-xs font-bold text-slate-200">Aura Accent Color</label>
+                  <select id="inline-prof-color" class="form-select form-select-sm bg-slate-950/90 text-white border-slate-700 rounded-xl py-2">
+                    <option value="#00ffaa">Ocean Neon Green</option>
+                    <option value="#00e5ff">Electric Cyan</option>
+                    <option value="#ff2a85">Chaos Magenta</option>
+                    <option value="#ffd166">Solar Gold</option>
+                    <option value="#a855f7">Aurora Violet</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label text-xs font-bold text-slate-200">AI Voice Preference</label>
+                  <select id="inline-prof-voice" class="form-select form-select-sm bg-slate-950/90 text-white border-slate-700 rounded-xl py-2">
+                    <option value="auto">Auto (Male / Female / Asian)</option>
+                    <option value="male">Male AI Voice</option>
+                    <option value="female">Female AI Voice</option>
+                    <option value="asian">Asian AI Voice</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label text-xs font-bold text-slate-200">Chaos Bio / Manifesto</label>
+                <textarea id="inline-prof-bio" rows="2" class="form-control form-control-sm bg-slate-950/90 text-white border-slate-700 rounded-xl" placeholder="Sharing links, media, beats, and future apps with zero limits..."></textarea>
+              </div>
+
+              <button type="submit" class="btn w-full py-2.5 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-300 border-0 glow-btn-2s">
+                ✨ Create & Activate Chaos Profile (No Password)
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Account List (Your Accounts + Other Chaos Accounts) -->
+        <div class="col-lg-7">
+          <div class="vr-card h-full flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-cyan-300 m-0">
+                  📋 Chaos Account List (Find Your Account vs. Others)
+                </h2>
+                <p class="text-xs text-slate-300 mt-0.5">
+                  Every account has its own identity, posts, and climbing metrics. Click any account to switch or inspect.
+                </p>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setAccountFilter('all')" id="filter-acc-all" class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-400 text-slate-950">All</button>
+                <button type="button" onclick="setAccountFilter('mine')" id="filter-acc-mine" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-emerald-300 border border-emerald-400/30">My Accounts</button>
+                <button type="button" onclick="setAccountFilter('others')" id="filter-acc-others" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">Others</button>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <input
+                id="account-search-input"
+                type="text"
+                oninput="renderAccountList()"
+                class="form-control form-control-sm bg-slate-950/90 text-white border-slate-700 rounded-xl py-2 px-3"
+                placeholder="🔍 Search by name, @handle, or music/app niche..."
+              />
+            </div>
+
+            <div id="account-list-container" class="space-y-2.5 max-h-[370px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PUBLISH HISTORY LIST (ALL PUBLISHED LINKS & UPLOADED FILES)
+         ===================================================================== -->
+    <section id="history-section" class="chaos-glass p-5 sm:p-7 border-fuchsia-400/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            🗂️ Publish History List (Links, Photos, Videos, Screenshots, DOCX & All Files)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Permanent chronological archive of every published link and uploaded file. <strong>No delete buttons</strong>—every item keeps climbing forever.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="history-search-input"
+            type="text"
+            oninput="renderPublishHistory()"
+            class="form-control form-control-sm bg-slate-950/90 text-white border-slate-700 rounded-xl px-3 py-1.5 w-52 sm:w-64"
+            placeholder="🔍 Filter history links or files..."
+          />
+        </div>
+      </div>
+
+      <div id="publish-history-container" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         100 ACCOUNTS NETWORK (ALL APPS & FUTURE / YET-TO-EXIST APPS)
+         ===================================================================== -->
+    <section id="hundred-network" class="chaos-glass p-5 sm:p-7 border-amber-400/30">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-amber-300">
+            🌐 100 Accounts Chaos Network — All Apps & Future Apps (Never Resets)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            100 dedicated accounts covering existing software, media apps, music platforms, and <strong>future apps that haven't even been born yet</strong>—all generating rising engagement every second.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="hundred-app-filter" onchange="renderHundredAccounts()" class="form-select form-select-sm bg-slate-950 text-amber-200 border-amber-400/40 rounded-xl">
+            <option value="ALL">All 100 Accounts (Current + Future Apps)</option>
+            <option value="FUTURE_APP">🔮 Future / Yet-to-Exist Apps</option>
+            <option value="MUSIC_BEAT">🎵 Music, Synth & Beat Apps</option>
+            <option value="VIDEO_PHOTO">📸 Video, Photo & Screenshot Apps</option>
+            <option value="DOCS_SOFTWARE">📄 DOCX / Productivity & Software</option>
+          </select>
+
+          <input
+            id="hundred-search-input"
+            type="text"
+            oninput="renderHundredAccounts()"
+            class="form-control form-control-sm bg-slate-950 text-white border-slate-700 rounded-xl w-44 sm:w-56"
+            placeholder="Search #001–#100..."
+          />
+        </div>
+      </div>
+
+      <div id="hundred-accounts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 max-h-[540px] overflow-y-auto pr-1">
+        <!-- 100 cards rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERMANENT IMMUTABLE EVIDENCE / AUDIT LOG IN LOCALSTORAGE
+         ===================================================================== -->
+    <section id="audit-log-section" class="chaos-glass p-5 sm:p-7 border-cyan-400/25">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-cyan-300">
+            🛡️ Permanent Timestamp & Evidence Log (Offline LocalStorage)
+          </h2>
+          <p class="text-xs text-slate-300">
+            Records every profile creation, link/file generation, and offline time-jump calculation with exact timestamps. Immutable—never deleted.
+          </p>
+        </div>
+        <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-900 text-emerald-300 border border-emerald-400/30">
+          STORAGE: LOCALSTORAGE PERSISTENT
+        </span>
+      </div>
+
+      <div id="audit-log-container" class="space-y-1.5 max-h-60 overflow-y-auto font-mono text-xs bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-6 pb-10 text-center text-xs text-slate-400">
+    <div class="chaos-glass p-4 border-emerald-400/20">
+      <strong class="text-emerald-300">FREEDOM OF CHAOS PORTAL</strong> • Zero Passwords • Zero Deletion • Permanent Lifetime Engagement Simulation • Aurora Borealis & Hame Hame Wave Chamber
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: CREATE PROFILE MODAL (DISMISSES ON OUTSIDE CLICK)
+       ===================================================================== -->
+  <div class="modal fade" id="createProfileModal" tabindex="-1" aria-labelledby="createProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-2">
+        <div class="modal-header border-slate-800">
+          <h5 class="modal-title font-display font-bold text-emerald-300" id="createProfileModalLabel">
+            ✨ Create New Chaos Profile (No Password Needed)
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="modal-create-profile-form" onsubmit="handleCreateProfileForm(event, 'modal')" class="space-y-3">
+            <div>
+              <label class="form-label text-xs font-bold text-slate-200">Account Display Name *</label>
+              <input id="modal-prof-name" type="text" required class="form-control bg-slate-950 text-white border-slate-700 rounded-xl" placeholder="e.g. CyberWave Creator" />
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label text-xs font-bold text-slate-200">@Handle *</label>
+                <input id="modal-prof-handle" type="text" required class="form-control bg-slate-950 text-white border-slate-700 rounded-xl" placeholder="@cyberwave" />
+              </div>
+              <div class="col-6">
+                <label class="form-label text-xs font-bold text-slate-200">Music / App Focus</label>
+                <input id="modal-prof-niche" type="text" class="form-control bg-slate-950 text-white border-slate-700 rounded-xl" placeholder="Future Apps & Beats" />
+              </div>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label text-xs font-bold text-slate-200">Aura Color</label>
+                <select id="modal-prof-color" class="form-select bg-slate-950 text-white border-slate-700 rounded-xl">
+                  <option value="#00ffaa">Ocean Neon Green</option>
+                  <option value="#00e5ff">Electric Cyan</option>
+                  <option value="#ff2a85">Chaos Magenta</option>
+                  <option value="#ffd166">Solar Gold</option>
+                  <option value="#a855f7">Aurora Violet</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label text-xs font-bold text-slate-200">AI Voice</label>
+                <select id="modal-prof-voice" class="form-select bg-slate-950 text-white border-slate-700 rounded-xl">
+                  <option value="auto">Auto (Male / Female / Asian)</option>
+                  <option value="male">Male AI Voice</option>
+                  <option value="female">Female AI Voice</option>
+                  <option value="asian">Asian AI Voice</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="form-label text-xs font-bold text-slate-200">Profile Bio</label>
+              <textarea id="modal-prof-bio" rows="2" class="form-control bg-slate-950 text-white border-slate-700 rounded-xl" placeholder="Open chaos creator — permanent links, files & engagement..."></textarea>
+            </div>
+            <button type="submit" class="btn w-full py-2.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-300 border-0 glow-btn-2s">
+              🚀 Save & Switch to Profile
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: AI FACE REVEALER REACTOR PROFILE & BACKGROUND INSPECTOR
+       ===================================================================== -->
+  <div class="modal fade" id="reactorProfileModal" tabindex="-1" aria-labelledby="reactorProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content p-2">
+        <div class="modal-header border-slate-800">
+          <h5 class="modal-title font-display font-bold text-cyan-300" id="reactorProfileModalLabel">
+            🎭 AI Face Revealer — Reactor Profile & Background
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div id="reactor-modal-body" class="modal-body">
+          <!-- Populated dynamically on click -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT: STATE, LIFETIME ENGINE, AI FACE REVEALER,
+       WEB SPEECH AI VOICES, WEB AUDIO SYNTH BEATS & SPARKLER/FIREWORKS FX
+       ===================================================================== -->
+  <script>
+    // =======================================================================
+    // 1. STORAGE KEYS & INITIAL DEFAULT DATA
+    // =======================================================================
+    const STORAGE_KEY_STATE = 'FREEDOM_OF_CHAOS_PORTAL_V1_STATE';
+
+    function formatExactNumber(num) {
+      const safe = Math.max(0, Math.floor(Number(num) || 0));
+      return safe.toLocaleString('en-US');
+    }
+
+    function formatTimestamp(ts) {
+      const d = new Date(ts || Date.now());
+      return d.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+    }
+
+    // Deterministic seeded PRNG so AI Face Revealer portraits & 100 accounts are consistent
+    function seededRandom(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h += 0x6d2b79f5;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // =======================================================================
+    // 2. PROCEDURAL AI FACE REVEALER PORTRAIT GENERATOR (REALISTIC SVG)
+    // =======================================================================
+    function generateAIFaceRevealerSVG(seed, size = 72) {
+      const rng = seededRandom(String(seed));
+      const skinTones = ['#f8d5c2', '#ecc1a1', '#d49b72', '#b87a56', '#8d5536', '#5c3824', '#ffe0bd', '#e2ad87'];
+      const hairColors = ['#111827', '#2b1b17', '#5c3a21', '#d97706', '#00ffaa', '#00e5ff', '#ff2a85', '#e2e8f0'];
+      const bgGrads = [
+        ['#0f172a', '#059669'],
+        ['#1e1b4b', '#0284c7'],
+        ['#2e1065', '#db2777'],
+        ['#111827', '#d97706'],
+        ['#042f2e', '#06b6d4']
+      ];
+
+      const skin = skinTones[Math.floor(rng() * skinTones.length)];
+      const hair = hairColors[Math.floor(rng() * hairColors.length)];
+      const grad = bgGrads[Math.floor(rng() * bgGrads.length)];
+      const hairStyle = Math.floor(rng() * 4);
+      const hasGlasses = rng() > 0.65;
+      const smileCurve = 56 + Math.floor(rng() * 5);
+      const eyeY = 44 + Math.floor(rng() * 3);
+      const gradId = 'faceGrad_' + String(seed).replace(/[^a-zA-Z0-9_]/g, '_') + '_' + Math.floor(rng() * 9999);
+
+      let hairMarkup = '';
+      if (hairStyle === 0) {
+        hairMarkup = `<path d="M22 38 C22 16, 58 16, 58 38 C58 29, 22 29, 22 38 Z" fill="${hair}"/>`;
+      } else if (hairStyle === 1) {
+        hairMarkup = `<path d="M20 42 C18 14, 62 14, 60 42 L55 30 C48 23, 32 23, 25 30 Z" fill="${hair}"/>`;
+      } else if (hairStyle === 2) {
+        hairMarkup = `<circle cx="40" cy="24" r="18" fill="${hair}"/>`;
+      } else {
+        hairMarkup = `<path d="M21 36 C21 15, 59 15, 59 36 L62 52 L55 52 L53 31 L27 31 L25 52 L18 52 Z" fill="${hair}"/>`;
+      }
+
+      const glassesMarkup = hasGlasses
+        ? `<rect x="25" y="${eyeY - 5}" width="12" height="9" rx="2" fill="none" stroke="#38bdf8" stroke-width="2"/>
+           <rect x="43" y="${eyeY - 5}" width="12" height="9" rx="2" fill="none" stroke="#38bdf8" stroke-width="2"/>
+           <line x1="37" y1="${eyeY - 1}" x2="43" y2="${eyeY - 1}" stroke="#38bdf8" stroke-width="2"/>`
+        : '';
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 80 80" class="rounded-xl shrink-0 border border-emerald-400/40 shadow-md" role="img" aria-label="AI Face Revealer Portrait">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${grad[0]}"/>
+              <stop offset="100%" stop-color="${grad[1]}"/>
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" fill="url(#${gradId})"/>
+          <!-- Shoulders -->
+          <path d="M12 80 C15 62, 65 62, 68 80 Z" fill="${hair}" opacity="0.85"/>
+          <!-- Neck -->
+          <rect x="34" y="56" width="12" height="12" rx="4" fill="${skin}"/>
+          <!-- Head -->
+          <ellipse cx="40" cy="43" rx="17" ry="20" fill="${skin}"/>
+          <!-- Eyes -->
+          <circle cx="33" cy="${eyeY}" r="2.4" fill="#0f172a"/>
+          <circle cx="47" cy="${eyeY}" r="2.4" fill="#0f172a"/>
+          <circle cx="33.8" cy="${eyeY - 0.8}" r="0.8" fill="#ffffff"/>
+          <circle cx="47.8" cy="${eyeY - 0.8}" r="0.8" fill="#ffffff"/>
+          <!-- Eyebrows -->
+          <path d="M29 ${eyeY - 6} Q33 ${eyeY - 8.5} 37 ${eyeY - 6}" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M43 ${eyeY - 6} Q47 ${eyeY - 8.5} 51 ${eyeY - 6}" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Nose & Mouth -->
+          <path d="M40 ${eyeY + 1} L39 ${eyeY + 7} L42 ${eyeY + 7.5}" stroke="#00000044" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M34 ${smileCurve} Q40 ${smileCurve + 5} 46 ${smileCurve}" stroke="#7f1d1d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- Hair -->
+          ${hairMarkup}
+          <!-- Glasses -->
+          ${glassesMarkup}
+          <!-- AI Badge Corner -->
+          <rect x="48" y="64" width="28" height="12" rx="4" fill="#050811" stroke="#00ffaa" stroke-width="1"/>
+          <text x="62" y="72.5" text-anchor="middle" fill="#00ffaa" font-size="7" font-family="monospace" font-weight="bold">AI FACE</text>
+        </svg>
+      `;
+    }
+
+    // =======================================================================
+    // 3. REACTOR PROFILES GENERATOR (COMMENTS, FEEDS, NEWS & BACKGROUND)
+    // =======================================================================
+    const REACTOR_NAMES = [
+      'Kenji Takahashi', 'Maria Santos', 'Liam O’Connor', 'Aisha Rahman', 'Mateo Villalobos',
+      'Hana Watanabe', 'Carlos Mendoza', 'Chloe Dubois', 'Rohan Patel', 'Sofia Lindqvist',
+      'Jae-Min Park', 'Elena Rostova', 'Darius Sterling', 'Nadia Al-Mansoor', 'Kaito Sato',
+      'Isabella Rossi', 'Tariq Hassan', 'Mei-Ling Zhou', 'Lucas Ferreira', 'Zara Mensah'
+    ];
+
+    const REACTOR_APPS = [
+      'ChaosBeat Studio', 'FutureSynth 2027', 'SnapProof Cam', 'DocxFlow Cloud',
+      'NebulaStream', 'OmniApp Launcher', 'HyperWave Radio', 'HoloScreen Share'
+    ];
+
+    const REACTOR_CITIES = [
+      'Tokyo, Japan', 'Quezon City, Philippines', 'Seoul, South Korea', 'London, UK',
+      'São Paulo, Brazil', 'Toronto, Canada', 'Berlin, Germany', 'Singapore'
+    ];
+
+    const REACTOR_BIOS = [
+      'Independent music producer, beta-testing next-gen media apps and tracking real-time viral velocity.',
+      'Digital archivist & screenshot verifier who logs every public link across multi-platform feeds.',
+      'Software explorer testing current tools and upcoming apps that have not even launched publicly yet.',
+      'Live feed commentator & news tracker following high-momentum creators across Freedom of Chaos.'
+    ];
+
+    function buildReactorsForPost(postId, count = 6) {
+      const rng = seededRandom('reactors_' + postId);
+      const usedIdx = new Set();
+      const reactors = [];
+
+      for (let i = 0; i < count; i++) {
+        let idx = Math.floor(rng() * REACTOR_NAMES.length);
+        while (usedIdx.has(idx) && usedIdx.size < REACTOR_NAMES.length) {
+          idx = (idx + 1) % REACTOR_NAMES.length;
+        }
+        usedIdx.add(idx);
+
+        const name = REACTOR_NAMES[idx];
+        const handle = '@' + name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) + (10 + Math.floor(rng() * 89));
+        const appUsed = REACTOR_APPS[Math.floor(rng() * REACTOR_APPS.length)];
+        const city = REACTOR_CITIES[Math.floor(rng() * REACTOR_CITIES.length)];
+        const bio = REACTOR_BIOS[Math.floor(rng() * REACTOR_BIOS.length)];
+        const channelType = i % 3 === 0 ? 'NEWS' : (i % 2 === 0 ? 'FEED' : 'COMMENT');
+
+        const commentLines = [
+          `AI Face Revealer verified! This link & media on ${appUsed} is climbing nonstop every second.`,
+          `Confirmed from ${city}: engagement on this post just jumped again—never drops or resets!`,
+          `Shared straight to my ${appUsed} feed & news watchlist. Permanent momentum unlocked!`,
+          `Insane lifetime curve—even after refreshing, the numbers keep rising higher and higher.`
+        ];
+
+        reactors.push({
+          id: `${postId}_reactor_${i}`,
+          name,
+          handle,
+          appUsed,
+          city,
+          bio,
+          channelType,
+          commentText: commentLines[Math.floor(rng() * commentLines.length)],
+          baseReactions: 1200 + Math.floor(rng() * 9800),
+          ratePerSec: 2 + Math.floor(rng() * 14)
+        });
+      }
+
+      return reactors;
+    }
+
+    // =======================================================================
+    // 4. 100 ACCOUNTS NETWORK GENERATOR (ALL APPS + FUTURE APPS)
+    // =======================================================================
+    function buildHundredAccounts() {
+      const categories = [
+        { code: 'FUTURE_APP', label: 'Future / Yet-to-Exist App', apps: ['ChronoOS 2028', 'TelepathyUI', 'QuantumDrop', 'ZeroGravityCam', 'DreamSynth v9'] },
+        { code: 'MUSIC_BEAT', label: 'Music & Beat App', apps: ['HameWave DAW', 'AuroraBass FM', 'NeonLoFi Hub', 'SubHarmonic Pro', 'VibePulse 3D'] },
+        { code: 'VIDEO_PHOTO', label: 'Photo / Video / Screenshot', apps: ['ScreenVault HD', 'ClipStorm Live', 'LensChaos Pro', 'FrameForge AI', 'ReelOrbit'] },
+        { code: 'DOCS_SOFTWARE', label: 'DOCX & Software Hub', apps: ['DocxNexus', 'CodeSpark Cloud', 'BuildForge Suite', 'SheetPulse', 'AppGrid One'] }
+      ];
+
+      const firstNames = ['Kai', 'Nova', 'Zeke', 'Luna', 'Ryu', 'Mika', 'Axel', 'Sora', 'Vex', 'ori', 'Juno', 'Kira', 'Neo', 'Aria', 'Toby', 'Lia', 'Rex', 'Mei', 'Finn', 'Nyx'];
+      const lastNames = ['Wave', 'Volt', 'Flux', 'Pulse', 'Zen', 'Drift', 'Spark', 'Core', 'Echo', 'Nova', 'Synth', 'Byte', 'Star', 'Kaze', 'Sol', 'Aura'];
+
+      const list = [];
+      for (let i = 1; i <= 100; i++) {
+        const cat = categories[(i - 1) % categories.length];
+        const appName = cat.apps[Math.floor(((i - 1) / categories.length)) % cat.apps.length];
+        const fn = firstNames[(i * 7) % firstNames.length];
+        const ln = lastNames[(i * 11) % lastNames.length];
+        const numTag = String(i).padStart(3, '0');
+
+        list.push({
+          id: `net_acc_${numTag}`,
+          rankNumber: i,
+          name: `${fn.charAt(0).toUpperCase() + fn.slice(1)} ${ln} #${numTag}`,
+          handle: `@chaos_${fn.toLowerCase()}${numTag}`,
+          category: cat.code,
+          categoryLabel: cat.label,
+          appName,
+          isFutureApp: cat.code === 'FUTURE_APP',
+          views: 250000 + i * 48750,
+          likes: 42000 + i * 9320,
+          subscribers: 18500 + i * 3410,
+          viewsPerSec: 18 + (i % 29),
+          likesPerSec: 4 + (i % 11),
+          subsPerSec: 2 + (i % 6)
+        });
+      }
+      return list;
+    }
+
+    // =======================================================================
+    // 5. DEFAULT INITIAL PORTAL STATE
+    // =======================================================================
+    function createInitialState() {
+      const now = Date.now();
+      const defaultUserAccount = {
+        id: 'acc_chaos_founder',
+        name: 'Chaos Commander',
+        handle: '@chaoscommander',
+        niche: 'All Links, Media, Beats & Future Apps',
+        color: '#00ffaa',
+        voicePref: 'auto',
+        bio: 'Founder Chaos account — publishing links, photos, videos, screenshots, DOCX files, and future app drops with permanent lifetime growth.',
+        isUserCreated: true,
+        createdAt: now
+      };
+
+      const secondAccount = {
+        id: 'acc_synth_empress',
+        name: 'Aurora Beat Empress',
+        handle: '@aurorabeats',
+        niche: 'Electronic Music & Visual Screenshots',
+        color: '#ff2a85',
+        voicePref: 'female',
+        bio: 'Streaming neon waves, live synthesizer sessions, and permanent portal drops.',
+        isUserCreated: false,
+        createdAt: now - 3600000
+      };
+
+      const thirdAccount = {
+        id: 'acc_future_architect',
+        name: 'FutureApp Architect',
+        handle: '@futureapps2030',
+        niche: 'Upcoming & Yet-to-Exist Software',
+        color: '#00e5ff',
+        voicePref: 'asian',
+        bio: 'Indexing software & future apps before mainstream release with non-stop engagement.',
+        isUserCreated: false,
+        createdAt: now - 7200000
+      };
+
+      const starterPostId = 'post_init_001';
+      const starterPost = {
+        id: starterPostId,
+        accountId: defaultUserAccount.id,
+        accountName: defaultUserAccount.name,
+        accountHandle: defaultUserAccount.handle,
+        url: 'https://freedom-of-chaos.portal/demo/hame-hame-aurora-drop',
+        title: 'Hame Hame Aurora Drop — Live Link, Media & Future App Portal',
+        createdAt: now,
+        lastTickAt: now,
+        metrics: {
+          views: 1250400,
+          likes: 248900,
+          shares: 64320,
+          comments: 19840,
+          subscribers: 87450
+        },
+        ratesPerSec: {
+          views: 42,
+          likes: 11,
+          shares: 4,
+          comments: 2,
+          subscribers: 3
+        },
+        files: [],
+        reactors: buildReactorsForPost(starterPostId, 6),
+        historyPoints: [
+          { label: 'T-5', value: 1250400 },
+          { label: 'T-4', value: 1254100 },
+          { label: 'T-3', value: 1259800 },
+          { label: 'T-2', value: 1267400 },
+          { label: 'T-1', value: 1278900 },
+          { label: 'NOW', value: 1291500 }
+        ]
+      };
+
+      return {
+        lastSavedAt: now,
+        activeAccountId: defaultUserAccount.id,
+        activePortalPostId: starterPostId,
+        accounts: [defaultUserAccount, secondAccount, thirdAccount],
+        posts: [starterPost],
+        hundredAccounts: buildHundredAccounts(),
+        selectedFilesDraft: [],
+        auditLogs: [
+          {
+            id: 'log_init_1',
+            timestamp: now,
+            message: `PORTAL INITIALIZED • Active Account: ${defaultUserAccount.name} (${defaultUserAccount.handle}) • Permanent Lifetime Mode ON`
+          },
+          {
+            id: 'log_init_2',
+            timestamp: now,
+            message: `100-ACCOUNT NETWORK LOADED • Includes Future/Yet-to-Exist Apps + Music + Media + DOCX/Software`
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.accounts) || !Array.isArray(parsed.posts)) {
+          return createInitialState();
+        }
+        if (!Array.isArray(parsed.hundredAccounts) || parsed.hundredAccounts.length < 100) {
+          parsed.hundredAccounts = buildHundredAccounts();
+        }
+        if (!Array.isArray(parsed.auditLogs)) {
+          parsed.auditLogs = [];
+        }
+        parsed.selectedFilesDraft = [];
+        return parsed;
+      } catch (err) {
+        console.error('Error loading state:', err);
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+    let accountFilterMode = 'all';
+    let soundAndVoiceEnabled = true;
+
+    function appendAuditLog(msg) {
+      state.auditLogs.unshift({
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        timestamp: Date.now(),
+        message: msg
+      });
+      if (state.auditLogs.length > 250) {
+        state.auditLogs.length = 250;
+      }
+    }
+
+    function saveState() {
+      try {
+        state.lastSavedAt = Date.now();
+        // Avoid storing huge base64 videos in draft; keep posts & files safely
+        const clone = {
+          ...state,
+          selectedFilesDraft: []
+        };
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(clone));
+      } catch (err) {
+        // If localStorage quota is approached due to large uploaded media, strip heavy file dataUrls while keeping metadata & posts
+        try {
+          const lightweight = {
+            ...state,
+            selectedFilesDraft: [],
+            posts: state.posts.map(p => ({
+              ...p,
+              files: (p.files || []).map(f => ({
+                name: f.name,
+                type: f.type,
+                size: f.size,
+                isImage: false,
+                isVideo: false,
+                dataUrl: null
+              }))
+            }))
+          };
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(lightweight));
+        } catch (err2) {
+          console.error('Storage quota fallback:', err2);
+        }
+      }
+    }
+
+    // =======================================================================
+    // 6. PERMANENT LIFETIME ENGAGEMENT ENGINE (OFFLINE, REFRESH, ALWAYS UP)
+    // =======================================================================
+    function advanceEngagementByElapsedTime(nowTs = Date.now()) {
+      let totalViewsGained = 0;
+
+      state.posts.forEach(post => {
+        const lastTick = post.lastTickAt || post.createdAt || nowTs;
+        const elapsedSec = Math.max(0, (nowTs - lastTick) / 1000);
+        if (elapsedSec > 0) {
+          const vGain = Math.max(1, Math.floor(elapsedSec * (post.ratesPerSec?.views || 25)));
+          const lGain = Math.max(1, Math.floor(elapsedSec * (post.ratesPerSec?.likes || 8)));
+          const sGain = Math.max(0, Math.floor(elapsedSec * (post.ratesPerSec?.shares || 3)));
+          const cGain = Math.max(0, Math.floor(elapsedSec * (post.ratesPerSec?.comments || 2)));
+          const subGain = Math.max(0, Math.floor(elapsedSec * (post.ratesPerSec?.subscribers || 2)));
+
+          post.metrics.views = (post.metrics.views || 0) + vGain;
+          post.metrics.likes = (post.metrics.likes || 0) + lGain;
+          post.metrics.shares = (post.metrics.shares || 0) + sGain;
+          post.metrics.comments = (post.metrics.comments || 0) + cGain;
+          post.metrics.subscribers = (post.metrics.subscribers || 0) + subGain;
+          post.lastTickAt = nowTs;
+
+          totalViewsGained += vGain;
+
+          // Append SocialBlade Investment Era data point
+          if (!Array.isArray(post.historyPoints)) post.historyPoints = [];
+          const prevVal = post.historyPoints.length > 0 ? post.historyPoints[post.historyPoints.length - 1].value : post.metrics.views;
+          const nextVal = Math.max(prevVal + 1, post.metrics.views);
+          const timeLabel = new Date(nowTs).toLocaleTimeString('en-US', { hour12: false, minute: '2-digit', second: '2-digit' });
+          post.historyPoints.push({ label: timeLabel, value: nextVal });
+          if (post.historyPoints.length > 36) {
+            post.historyPoints.shift();
+          }
+        }
+      });
+
+      // Advance 100 network accounts
+      state.hundredAccounts.forEach(acc => {
+        const lastT = acc.lastTickAt || nowTs;
+        const elapsedSec = Math.max(0, (nowTs - lastT) / 1000);
+        if (elapsedSec > 0) {
+          acc.views = (acc.views || 0) + Math.max(1, Math.floor(elapsedSec * (acc.viewsPerSec || 15)));
+          acc.likes = (acc.likes || 0) + Math.max(1, Math.floor(elapsedSec * (acc.likesPerSec || 4)));
+          acc.subscribers = (acc.subscribers || 0) + Math.max(0, Math.floor(elapsedSec * (acc.subsPerSec || 2)));
+          acc.lastTickAt = nowTs;
+        }
+      });
+
+      return totalViewsGained;
+    }
+
+    // Apply offline/away elapsed boost immediately on boot
+    const awaySeconds = Math.floor((Date.now() - (state.lastSavedAt || Date.now())) / 1000);
+    const initialGain = advanceEngagementByElapsedTime(Date.now());
+    if (awaySeconds >= 3 && initialGain > 0) {
+      appendAuditLog(
+        `OFFLINE / RETURN BOOST APPLIED • Elapsed time: ${awaySeconds}s • +${formatExactNumber(initialGain)} permanent views added automatically (never resets)`
+      );
+      saveState();
+    }
+
+    // =======================================================================
+    // 7. WEB SPEECH API AI VOICES (MALE, FEMALE & ASIAN VOICES)
+    // =======================================================================
+    let availableVoices = [];
+    let voiceCycleIndex = 0;
+
+    function loadSpeechVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    if ('speechSynthesis' in window) {
+      loadSpeechVoices();
+      window.speechSynthesis.onvoiceschanged = loadSpeechVoices;
+    }
+
+    function pickAIVoice(mode = 'auto') {
+      if (!availableVoices.length && 'speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!availableVoices.length) return { voice: null, label: 'System AI Voice' };
+
+      const asianLangPrefixes = ['ja', 'ko', 'zh', 'fil', 'tl', 'th', 'vi', 'id', 'hi', 'en-PH', 'en-SG', 'en-IN', 'en-HK'];
+      const asianVoices = availableVoices.filter(v =>
+        asianLangPrefixes.some(p => (v.lang || '').toLowerCase().startsWith(p.toLowerCase())) ||
+        /japan|korea|china|filipino|tagalog|asia|haruka|kyoko|sora|minji|mei|hinata|nanami/i.test(v.name)
+      );
+
+      const femaleVoices = availableVoices.filter(v =>
+        /female|woman|girl|zira|samantha|victoria|karen|moira|tessa|fiona|ava|allison|aria|jenny|claire|hazel/i.test(v.name)
+      );
+
+      const maleVoices = availableVoices.filter(v =>
+        /male|man|guy|david|mark|daniel|arthur|alex|fred|jorge|ryan|thomas|george|brian/i.test(v.name)
+      );
+
+      if (mode === 'asian' && asianVoices.length) {
+        const v = asianVoices[voiceCycleIndex % asianVoices.length];
+        return { voice: v, label: `Asian AI Voice (${v.name})` };
+      }
+      if (mode === 'female' && femaleVoices.length) {
+        const v = femaleVoices[voiceCycleIndex % femaleVoices.length];
+        return { voice: v, label: `Female AI Voice (${v.name})` };
+      }
+      if (mode === 'male' && maleVoices.length) {
+        const v = maleVoices[voiceCycleIndex % maleVoices.length];
+        return { voice: v, label: `Male AI Voice (${v.name})` };
+      }
+
+      // Auto alternates across Male, Female, and Asian voices
+      const pool = [];
+      if (maleVoices.length) pool.push({ voice: maleVoices[voiceCycleIndex % maleVoices.length], tag: 'Male AI Voice' });
+      if (femaleVoices.length) pool.push({ voice: femaleVoices[voiceCycleIndex % femaleVoices.length], tag: 'Female AI Voice' });
+      if (asianVoices.length) pool.push({ voice: asianVoices[voiceCycleIndex % asianVoices.length], tag: 'Asian AI Voice' });
+
+      if (pool.length) {
+        const chosen = pool[voiceCycleIndex % pool.length];
+        return { voice: chosen.voice, label: `${chosen.tag} (${chosen.voice.name})` };
+      }
+
+      const fallback = availableVoices[voiceCycleIndex % availableVoices.length];
+      return { voice: fallback, label: `AI Voice (${fallback.name})` };
+    }
+
+    function speakChaosAI(text, preferredMode = 'auto') {
+      if (!soundAndVoiceEnabled) return;
+      if (!('speechSynthesis' in window)) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const activeAcc = getActiveAccount();
+        const mode = preferredMode === 'auto' && activeAcc?.voicePref ? activeAcc.voicePref : preferredMode;
+        const selected = pickAIVoice(mode);
+        voiceCycleIndex++;
+
+        const utter = new SpeechSynthesisUtterance(text);
+        if (selected.voice) {
+          utter.voice = selected.voice;
+        }
+        utter.rate = 1.02;
+        utter.pitch = mode === 'female' ? 1.15 : mode === 'male' ? 0.92 : 1.05;
+        utter.volume = 1.0;
+
+        const badge = document.getElementById('ai-voice-badge');
+        if (badge) {
+          badge.textContent = `🎙️ Speaking: ${selected.label}`;
+        }
+
+        utter.onend = () => {
+          if (badge) {
+            badge.textContent = '🎙️ AI Voice Ready (Male / Female / Asian)';
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn('Speech synthesis error:', e);
+      }
+    }
+
+    // =======================================================================
+    // 8. WEB AUDIO API SYNTH SOUND EFFECTS & CHAOS BEAT LOOP (MUSIC CHAMBER)
+    // =======================================================================
+    let audioCtx = null;
+    let beatIntervalId = null;
+    let beatStep = 0;
+    let isBeatPlaying = false;
+
+    function ensureAudioContext() {
+      if (!soundAndVoiceEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playChimeFX(type = 'generate') {
+      if (!soundAndVoiceEnabled) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        if (type === 'generate') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.28);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'sparkle') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660 + Math.random() * 440, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+          gain.gain.setValueAtTime(0.025, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function playBeatStep() {
+      if (!soundAndVoiceEnabled || !isBeatPlaying) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      // Bassline & synth arp notes in Hz
+      const bassNotes = [65.41, 65.41, 77.78, 87.31, 98.0, 87.31, 77.78, 58.27];
+      const leadNotes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 880.0];
+
+      const bFreq = bassNotes[beatStep % bassNotes.length];
+      const lFreq = leadNotes[beatStep % leadNotes.length];
+
+      // Kick / Bass
+      const bassOsc = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bassOsc.type = 'triangle';
+      bassOsc.frequency.setValueAtTime(bFreq, now);
+      bassOsc.frequency.exponentialRampToValueAtTime(Math.max(36, bFreq * 0.7), now + 0.18);
+      bassGain.gain.setValueAtTime(0.11, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      bassOsc.connect(bassGain);
+      bassGain.connect(ctx.destination);
+      bassOsc.start(now);
+      bassOsc.stop(now + 0.21);
+
+      // Synth Pluck every other step
+      if (beatStep % 2 === 0) {
+        const leadOsc = ctx.createOscillator();
+        const leadGain = ctx.createGain();
+        leadOsc.type = 'sine';
+        leadOsc.frequency.setValueAtTime(lFreq, now);
+        leadGain.gain.setValueAtTime(0.04, now);
+        leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        leadOsc.connect(leadGain);
+        leadGain.connect(ctx.destination);
+        leadOsc.start(now);
+        leadOsc.stop(now + 0.17);
+      }
+
+      beatStep++;
+    }
+
+    function toggleChaosBeats() {
+      const btn = document.getElementById('beat-play-btn');
+      const bars = document.querySelectorAll('.eq-bar');
+      const label = document.getElementById('beat-track-label');
+
+      if (!isBeatPlaying) {
+        soundAndVoiceEnabled = true;
+        updateSoundToggleUI();
+        ensureAudioContext();
+        isBeatPlaying = true;
+        beatIntervalId = setInterval(playBeatStep, 235);
+        if (btn) btn.textContent = '⏸ Pause Chaos Beat';
+        bars.forEach(b => b.classList.remove('paused'));
+        if (label) label.textContent = 'Playing: Hame Hame Aurora Synth Loop — 128 BPM';
+        speakChaosAI('Chaos synth beat activated. Freedom of Chaos music chamber is live!', 'female');
+      } else {
+        isBeatPlaying = false;
+        if (beatIntervalId) clearInterval(beatIntervalId);
+        if (btn) btn.textContent = '▶ Play Chaos Beat';
+        bars.forEach(b => b.classList.add('paused'));
+        if (label) label.textContent = 'Paused: Aurora Bassline — 128 BPM (WebAudio Synth)';
+      }
+    }
+
+    function toggleSoundAndVoice() {
+      soundAndVoiceEnabled = !soundAndVoiceEnabled;
+      if (!soundAndVoiceEnabled) {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (isBeatPlaying) {
+          toggleChaosBeats();
+        }
+      } else {
+        ensureAudioContext();
+        speakChaosAI('AI Voice and Chaos sound effects are now active.', 'asian');
+      }
+      updateSoundToggleUI();
+    }
+
+    function updateSoundToggleUI() {
+      const btn = document.getElementById('toggle-sound-btn');
+      if (!btn) return;
+      if (soundAndVoiceEnabled) {
+        btn.textContent = '🔊 AI Voice: ON';
+        btn.className = 'btn btn-sm rounded-full px-3 py-1.5 font-semibold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40 hover:bg-fuchsia-500/30';
+      } else {
+        btn.textContent = '🔇 AI Voice: MUTED';
+        btn.className = 'btn btn-sm rounded-full px-3 py-1.5 font-semibold bg-slate-800 text-slate-400 border border-slate-700';
+      }
+    }
+
+    function announcePortalManifesto() {
+      speakChaosAI(
+        'Welcome to Freedom of Chaos Portal. No password required, no delete button, and permanent lifetime engagement simulation. Every link, photo, video, screenshot, and document climbs forever with AI Face Revealer reactors and one hundred accounts across all apps and future apps.',
+        'auto'
+      );
+      triggerFireworksAtViewportCenter();
+    }
+
+    function announceCarouselSlide(slideNum) {
+      const msgs = {
+        1: 'Slide one: Freedom of Chaos Portal. Zero password, zero deletion, permanent lifetime timestamps even offline.',
+        2: 'Slide two: AI Face Revealer reactors appear automatically in comments, feeds, and news. Click any reactor to inspect their profile.',
+        3: 'Slide three: One hundred accounts across existing software and future apps that have not launched yet, all climbing together.'
+      };
+      speakChaosAI(msgs[slideNum] || msgs[1], slideNum === 1 ? 'male' : slideNum === 2 ? 'female' : 'asian');
+    }
+
+    // =======================================================================
+    // 9. SPARKLER (LUSIS) CURSOR TRAIL & FIREWORKS BURSTS FX
+    // =======================================================================
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    const sparks = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    const SPARK_COLORS = ['#00ffaa', '#00e5ff', '#ff2a85', '#ffd166', '#a855f7', '#ffffff'];
+
+    function spawnSparkler(x, y, count = 4) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.8 + Math.random() * 2.8;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.5,
+          life: 1,
+          decay: 0.025 + Math.random() * 0.03,
+          size: 1.8 + Math.random() * 2.6,
+          color: SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)]
+        });
+      }
+      if (sparks.length > 420) {
+        sparks.splice(0, sparks.length - 420);
+      }
+    }
+
+    function spawnFireworksBurst(cx, cy, bursts = 3) {
+      for (let b = 0; b < bursts; b++) {
+        const ox = cx + (Math.random() - 0.5) * 140;
+        const oy = cy + (Math.random() - 0.5) * 90;
+        const paletteColor = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+        for (let i = 0; i < 28; i++) {
+          const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.15;
+          const speed = 2.2 + Math.random() * 5.2;
+          sparks.push({
+            x: ox,
+            y: oy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.016 + Math.random() * 0.018,
+            size: 2.2 + Math.random() * 2.8,
+            color: i % 3 === 0 ? '#ffffff' : paletteColor
+          });
+        }
+      }
+      playChimeFX('generate');
+    }
+
+    function triggerFireworksAtViewportCenter() {
+      spawnFireworksBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 3);
+    }
+
+    let lastSparkSoundAt = 0;
+    window.addEventListener('pointermove', (e) => {
+      spawnSparkler(e.clientX, e.clientY, 2);
+      const now = Date.now();
+      if (now - lastSparkSoundAt > 180) {
+        lastSparkSoundAt = now;
+        playChimeFX('sparkle');
+      }
+    });
+
+    window.addEventListener('click', (e) => {
+      spawnFireworksBurst(e.clientX, e.clientY, 1);
+    });
+
+    function renderFxLoop() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.06; // gravity
+        s.life -= s.decay;
+
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, s.life);
+        fxCtx.fillStyle = s.color;
+        fxCtx.shadowColor = s.color;
+        fxCtx.shadowBlur = 10;
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+      requestAnimationFrame(renderFxLoop);
+    }
+    requestAnimationFrame(renderFxLoop);
+
+    // =======================================================================
+    // 10. PROFILE MANAGEMENT (CREATE, SWITCH, ACCOUNT LIST)
+    // =======================================================================
+    function getActiveAccount() {
+      return state.accounts.find(a => a.id === state.activeAccountId) || state.accounts[0];
+    }
+
+    function openCreateProfileModal() {
+      const modalEl = document.getElementById('createProfileModal');
+      if (!modalEl) return;
+      const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      modal.show();
+    }
+
+    function handleCreateProfileForm(event, source) {
+      event.preventDefault();
+      const prefix = source === 'modal' ? 'modal-prof-' : 'inline-prof-';
+      const nameVal = (document.getElementById(prefix + 'name')?.value || '').trim();
+      let handleVal = (document.getElementById(prefix + 'handle')?.value || '').trim();
+      const nicheVal = (document.getElementById(prefix + 'niche')?.value || 'Chaos Link & Media Creator').trim();
+      const colorVal = document.getElementById(prefix + 'color')?.value || '#00ffaa';
+      const voiceVal = document.getElementById(prefix + 'voice')?.value || 'auto';
+      const bioVal = (document.getElementById(prefix + 'bio')?.value || 'Freedom of Chaos account — permanent lifetime boosts & zero limits.').trim();
+
+      if (!nameVal) return;
+      if (!handleVal) {
+        handleVal = '@' + nameVal.toLowerCase().replace(/[^a-z0-9]/g, '') + Math.floor(10 + Math.random() * 89);
+      }
+      if (!handleVal.startsWith('@')) {
+        handleVal = '@' + handleVal;
+      }
+
+      const newAcc = {
+        id: 'acc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: nameVal,
+        handle: handleVal,
+        niche: nicheVal,
+        color: colorVal,
+        voicePref: voiceVal,
+        bio: bioVal,
+        isUserCreated: true,
+        createdAt: Date.now()
+      };
+
+      state.accounts.unshift(newAcc);
+      state.activeAccountId = newAcc.id;
+      appendAuditLog(`NEW PROFILE CREATED (NO PASSWORD) • ${newAcc.name} (${newAcc.handle}) • Niche: ${newAcc.niche}`);
+      saveState();
+
+      event.target.reset();
+      if (source === 'modal') {
+        const modalEl = document.getElementById('createProfileModal');
+        const inst = bootstrap.Modal.getInstance(modalEl);
+        if (inst) inst.hide();
+      }
+
+      renderAllUI();
+      triggerFireworksAtViewportCenter();
+      speakChaosAI(`Profile created for ${newAcc.name}. No password needed. Your Freedom of Chaos account is now active!`, voiceVal);
+    }
+
+    function switchActiveAccount(accountId) {
+      const found = state.accounts.find(a => a.id === accountId);
+      if (!found) return;
+      state.activeAccountId = found.id;
+      appendAuditLog(`SWITCHED ACTIVE ACCOUNT • Now posting as ${found.name} (${found.handle})`);
+      saveState();
+      renderAllUI();
+      speakChaosAI(`Switched active account to ${found.name}.`, found.voicePref || 'auto');
+    }
+
+    function setAccountFilter(mode) {
+      accountFilterMode = mode;
+      const allBtn = document.getElementById('filter-acc-all');
+      const mineBtn = document.getElementById('filter-acc-mine');
+      const othBtn = document.getElementById('filter-acc-others');
+
+      const activeClass = 'px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-400 text-slate-950';
+      const inactiveClass = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700';
+
+      if (allBtn) allBtn.className = mode === 'all' ? activeClass : inactiveClass;
+      if (mineBtn) mineBtn.className = mode === 'mine' ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950' : inactiveClass;
+      if (othBtn) othBtn.className = mode === 'others' ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-fuchsia-400 text-slate-950' : inactiveClass;
+
+      renderAccountList();
+    }
+
+    function renderAccountList() {
+      const container = document.getElementById('account-list-container');
+      if (!container) return;
+
+      const q = (document.getElementById('account-search-input')?.value || '').trim().toLowerCase();
+      const activeAcc = getActiveAccount();
+
+      const filtered = state.accounts.filter(acc => {
+        if (accountFilterMode === 'mine' && !acc.isUserCreated && acc.id !== activeAcc?.id) return false;
+        if (accountFilterMode === 'others' && (acc.isUserCreated || acc.id === activeAcc?.id)) return false;
+        if (!q) return true;
+        return (
+          (acc.name || '').toLowerCase().includes(q) ||
+          (acc.handle || '').toLowerCase().includes(q) ||
+          (acc.niche || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-950/70 text-slate-400 text-xs text-center">No matching Chaos accounts found.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(acc => {
+        const isCurrent = acc.id === activeAcc?.id;
+        const postCount = state.posts.filter(p => p.accountId === acc.id).length;
+        const badgeTag = isCurrent
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400 text-slate-950">ACTIVE ACCOUNT</span>`
+          : acc.isUserCreated
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">YOUR ACCOUNT</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">OTHER ACCOUNT</span>`;
+
+        return `
+          <div class="p-3 rounded-xl bg-slate-950/80 border ${isCurrent ? 'border-emerald-400' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+              ${generateAIFaceRevealerSVG(acc.id, 48)}
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold text-sm text-white truncate">${escapeHTML(acc.name)}</span>
+                  <span class="font-mono text-xs text-cyan-300">${escapeHTML(acc.handle)}</span>
+                  ${badgeTag}
+                </div>
+                <div class="text-xs text-slate-400 truncate">${escapeHTML(acc.niche || 'Chaos Creator')} • <span class="text-emerald-300 font-semibold">${postCount}</span> published item(s)</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="switchActiveAccount('${acc.id}')"
+              class="btn btn-sm rounded-full px-3 py-1 text-xs font-bold shrink-0 ${isCurrent ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-slate-800 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/30'}"
+            >
+              ${isCurrent ? '✓ Selected' : 'Switch to Account'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =======================================================================
+    // 11. FILE UPLOAD HANDLING & LINK + MEDIA GENERATOR
+    // =======================================================================
+    function handleFileSelection(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const isImage = file.type.startsWith('image/');
+        const isVideo = file.type.startsWith('video/');
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          // Only inline dataUrl for reasonably sized images/small videos so localStorage stays happy
+          const canKeepDataUrl = (isImage && file.size < 1800000) || (isVideo && file.size < 2500000);
+          state.selectedFilesDraft.push({
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            isImage,
+            isVideo,
+            dataUrl: canKeepDataUrl ? reader.result : null
+          });
+          renderSelectedFilesDraft();
+        };
+
+        if (isImage || isVideo) {
+          reader.readAsDataURL(file);
+        } else {
+          state.selectedFilesDraft.push({
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            isImage: false,
+            isVideo: false,
+            dataUrl: null
+          });
+          renderSelectedFilesDraft();
+        }
+      });
+    }
+
+    function renderSelectedFilesDraft() {
+      const box = document.getElementById('selected-files-preview');
+      if (!box) return;
+      if (!state.selectedFilesDraft.length) {
+        box.innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = state.selectedFilesDraft.map((f, idx) => {
+        const kb = (f.size / 1024).toFixed(1);
+        const icon = f.isImage ? '🖼️' : f.isVideo ? '🎬' : f.name.toLowerCase().endsWith('.docx') ? '📝' : '📎';
+        return `
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/35 text-xs text-slate-200">
+            <span>${icon}</span>
+            <span class="font-semibold max-w-[180px] truncate">${escapeHTML(f.name)}</span>
+            <span class="text-slate-400 font-mono">(${kb} KB)</span>
+            <button type="button" onclick="removeDraftFile(${idx})" class="text-rose-400 hover:text-rose-300 font-bold ml-1" title="Remove attachment">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeDraftFile(index) {
+      state.selectedFilesDraft.splice(index, 1);
+      renderSelectedFilesDraft();
+    }
+
+    function fillSampleChaosPayload() {
+      const urlInput = document.getElementById('input-link-url');
+      const titleInput = document.getElementById('input-post-title');
+      const samples = [
+        {
+          url: 'https://chaos-portal.app/music/hame-hame-synth-drop-2027',
+          title: 'Hame Hame Synth Drop + Live Screenshot + Future App Link'
+        },
+        {
+          url: 'https://media-chaos.net/screenshots/nextgen-app-build-proof.png',
+          title: 'Next-Gen App Screenshot & Permanent Engagement Boost'
+        },
+        {
+          url: 'https://future-software.io/releases/omega-media-engine',
+          title: 'Future App Release Link — Permanent Lifetime Climb'
+        }
+      ];
+      const pick = samples[Math.floor(Math.random() * samples.length)];
+      if (urlInput) urlInput.value = pick.url;
+      if (titleInput) titleInput.value = pick.title;
+      playChimeFX('sparkle');
+    }
+
+    function handleGenerateSubmit(event) {
+      event.preventDefault();
+      const urlInput = document.getElementById('input-link-url');
+      const titleInput = document.getElementById('input-post-title');
+      const fileInput = document.getElementById('input-file-upload');
+      const statusBox = document.getElementById('generator-status-box');
+
+      const rawUrl = (urlInput?.value || '').trim();
+      const rawTitle = (titleInput?.value || '').trim();
+      const attachedFiles = [...state.selectedFilesDraft];
+
+      if (!rawUrl && !rawTitle && attachedFiles.length === 0) {
+        if (statusBox) {
+          statusBox.className = 'mt-4 p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold';
+          statusBox.textContent = '⚠️ Paste any link, enter a title, or upload a photo/video/screenshot/DOCX file first before clicking Generate.';
+          statusBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const activeAcc = getActiveAccount();
+      const now = Date.now();
+      const postId = 'post_' + now + '_' + Math.random().toString(36).slice(2, 6);
+
+      const finalUrl = rawUrl || `chaos://upload/${encodeURIComponent(attachedFiles[0]?.name || 'media-drop')}`;
+      const finalTitle =
+        rawTitle ||
+        (attachedFiles.length > 0
+          ? `Uploaded File Drop: ${attachedFiles.map(f => f.name).join(', ')}`
+          : `Chaos Link Drop: ${finalUrl}`);
+
+      const baseViews = 50000 + Math.floor(Math.random() * 450000);
+      const newPost = {
+        id: postId,
+        accountId: activeAcc.id,
+        accountName: activeAcc.name,
+        accountHandle: activeAcc.handle,
+        url: finalUrl,
+        title: finalTitle,
+        createdAt: now,
+        lastTickAt: now,
+        metrics: {
+          views: baseViews,
+          likes: Math.floor(baseViews * 0.21),
+          shares: Math.floor(baseViews * 0.055),
+          comments: Math.floor(baseViews * 0.018),
+          subscribers: Math.floor(baseViews * 0.072)
+        },
+        ratesPerSec: {
+          views: 35 + Math.floor(Math.random() * 65),
+          likes: 9 + Math.floor(Math.random() * 18),
+          shares: 3 + Math.floor(Math.random() * 8),
+          comments: 2 + Math.floor(Math.random() * 6),
+          subscribers: 2 + Math.floor(Math.random() * 9)
+        },
+        files: attachedFiles,
+        reactors: buildReactorsForPost(postId, 6),
+        historyPoints: [
+          { label: 'START', value: baseViews },
+          { label: '+10s', value: baseViews + 420 },
+          { label: '+20s', value: baseViews + 980 },
+          { label: '+30s', value: baseViews + 1750 },
+          { label: 'LIVE', value: baseViews + 2640 }
+        ]
+      };
+
+      state.posts.unshift(newPost);
+      state.activePortalPostId = newPost.id;
+      state.selectedFilesDraft = [];
+      if (urlInput) urlInput.value = '';
+      if (titleInput) titleInput.value = '';
+      if (fileInput) fileInput.value = '';
+      renderSelectedFilesDraft();
+
+      appendAuditLog(
+        `PUBLISHED TO PORTAL • Account: ${activeAcc.name} (${activeAcc.handle}) • Item: "${finalTitle}" • Files: ${attachedFiles.length} • Timestamp: ${formatTimestamp(now)}`
+      );
+      saveState();
+      renderAllUI();
+
+      if (statusBox) {
+        statusBox.className = 'mt-4 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-semibold';
+        statusBox.textContent = `✅ Generated & Posted to ${activeAcc.name} (${activeAcc.handle})! Live Engagement Portal & AI Face Revealer reactors are active below—permanent for life.`;
+        statusBox.classList.remove('hidden');
+      }
+
+      triggerFireworksAtViewportCenter();
+      speakChaosAI(
+        `Generated and published to ${activeAcc.name}! Your engagement portal is now live below with permanent lifetime climbing metrics and AI Face Revealer reactors.`,
+        activeAcc.voicePref || 'auto'
+      );
+
+      document.getElementById('active-engagement-portal')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =======================================================================
+    // 12. ACTIVE ENGAGEMENT PORTAL + SOCIALBLADE INVESTMENT ERA CANVAS
+    // =======================================================================
+    function selectPortalPost(postId) {
+      if (!postId) return;
+      state.activePortalPostId = postId;
+      saveState();
+      renderActivePortal();
+    }
+
+    function getCurrentPortalPost() {
+      return state.posts.find(p => p.id === state.activePortalPostId) || state.posts[0];
+    }
+
+    function renderPortalSelector() {
+      const sel = document.getElementById('portal-post-selector');
+      if (!sel) return;
+      const current = getCurrentPortalPost();
+      sel.innerHTML = state.posts.map(p => {
+        const label = `${p.accountHandle} — ${p.title}`;
+        return `<option value="${p.id}" ${current && p.id === p.id ? 'selected' : ''}>${escapeHTML(label.slice(0, 68))}</option>`;
+      }).join('');
+      if (current) sel.value = current.id;
+    }
+
+    function renderActivePortal() {
+      renderPortalSelector();
+      const container = document.getElementById('portal-workspace-container');
+      const post = getCurrentPortalPost();
+      if (!container || !post) return;
+
+      const mediaGalleryHtml = (post.files && post.files.length > 0)
+        ? `
+          <div class="mt-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider mb-2">
+              📎 Attached Files (${post.files.length}) — Photos, Videos, Screenshots, DOCX & More
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${post.files.map(f => {
+                if (f.isImage && f.dataUrl) {
+                  return `
+                    <div class="p-2 rounded-xl bg-slate-900 border border-slate-700">
+                      <img src="${f.dataUrl}" alt="${escapeHTML(f.name)}" class="w-full h-40 object-cover rounded-lg mb-1.5" />
+                      <div class="text-xs font-semibold text-white truncate">${escapeHTML(f.name)}</div>
+                      <div class="text-[11px] text-slate-400 font-mono">${(f.size / 1024).toFixed(1)} KB • Image/Screenshot</div>
+                    </div>
+                  `;
+                }
+                if (f.isVideo && f.dataUrl) {
+                  return `
+                    <div class="p-2 rounded-xl bg-slate-900 border border-slate-700">
+                      <video src="${f.dataUrl}" controls class="w-full h-40 object-cover rounded-lg mb-1.5 bg-black"></video>
+                      <div class="text-xs font-semibold text-white truncate">${escapeHTML(f.name)}</div>
+                      <div class="text-[11px] text-slate-400 font-mono">${(f.size / 1024).toFixed(1)} KB • Video</div>
+                    </div>
+                  `;
+                }
+                const fileBadge = f.name.toLowerCase().endsWith('.docx') ? '📝 WORD DOCX DOCUMENT' : '📄 UPLOADED FILE';
+                return `
+                  <div class="p-3 rounded-xl bg-slate-900 border border-cyan-400/30 flex items-center gap-3">
+                    <div class="text-2xl">${f.name.toLowerCase().endsWith('.docx') ? '📝' : '📁'}</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-emerald-300">${fileBadge}</div>
+                      <div class="text-xs font-semibold text-white truncate">${escapeHTML(f.name)}</div>
+                      <div class="text-[11px] text-slate-400 font-mono">${(f.size / 1024).toFixed(1)} KB • Permanent Archive</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      const reactorsHtml = (post.reactors || []).map(r => {
+        const liveReactCount = r.baseReactions + Math.floor(((Date.now() - post.createdAt) / 1000) * r.ratePerSec);
+        const channelPillColor =
+          r.channelType === 'NEWS' ? 'bg-amber-500/20 text-amber-300 border-amber-400/30' :
+          r.channelType === 'FEED' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30' :
+          'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
+
+        return `
+          <div
+            onclick="openReactorProfileModal('${post.id}', '${r.id}')"
+            role="button"
+            tabindex="0"
+            class="p-3 rounded-xl bg-slate-950/85 border border-slate-800 hover:border-cyan-400 transition cursor-pointer flex items-start gap-3"
+          >
+            ${generateAIFaceRevealerSVG(r.id, 56)}
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHTML(r.name)}</span>
+                  <span class="font-mono text-[11px] text-cyan-300 truncate">${escapeHTML(r.handle)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${channelPillColor}">${r.channelType}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1 mb-1.5 leading-snug">“${escapeHTML(r.commentText)}”</p>
+              <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-400">
+                <span>📱 ${escapeHTML(r.appUsed)} • 📍 ${escapeHTML(r.city)}</span>
+                <span class="font-mono text-emerald-300 font-bold">⚡ ${formatExactNumber(liveReactCount)} reactions</span>
+              </div>
+              <div class="text-[10px] text-cyan-300 font-semibold mt-1">👆 Click for AI Face Revealer Profile & Background</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="row g-4">
+          <!-- Left Column: Ranked Post & Live Engagement Counters -->
+          <div class="col-lg-6">
+            <div class="vr-card h-full">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-300 text-slate-950">
+                  🏆 RANKED #1 ON FREEDOM OF CHAOS TIMELINE
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">
+                  Stamped: ${formatTimestamp(post.createdAt)}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2.5 mt-2 mb-2">
+                ${generateAIFaceRevealerSVG(post.accountId, 44)}
+                <div>
+                  <div class="font-bold text-sm text-white">${escapeHTML(post.accountName)} <span class="font-mono text-xs text-emerald-300">${escapeHTML(post.accountHandle)}</span></div>
+                  <div class="text-xs text-cyan-300 break-all">${escapeHTML(post.url)}</div>
+                </div>
+              </div>
+
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-2 mb-2">
+                ${escapeHTML(post.title)}
+              </h3>
+
+              <!-- 5 Permanent Engagement Counters (Exact Non-Abbreviated Numbers) -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3">
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-400/35">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold">👁️ Views</div>
+                  <div class="font-mono font-extrabold text-sm sm:text-base text-emerald-300 mt-0.5">${formatExactNumber(post.metrics.views)}</div>
+                  <div class="text-[10px] text-emerald-400/80 font-mono">+${post.ratesPerSec.views}/sec</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-cyan-400/35">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold">❤️ Likes</div>
+                  <div class="font-mono font-extrabold text-sm sm:text-base text-cyan-300 mt-0.5">${formatExactNumber(post.metrics.likes)}</div>
+                  <div class="text-[10px] text-cyan-400/80 font-mono">+${post.ratesPerSec.likes}/sec</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-fuchsia-400/35">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold">🔁 Shares</div>
+                  <div class="font-mono font-extrabold text-sm sm:text-base text-fuchsia-300 mt-0.5">${formatExactNumber(post.metrics.shares)}</div>
+                  <div class="text-[10px] text-fuchsia-400/80 font-mono">+${post.ratesPerSec.shares}/sec</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-amber-400/35">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold">💬 Comments</div>
+                  <div class="font-mono font-extrabold text-sm sm:text-base text-amber-300 mt-0.5">${formatExactNumber(post.metrics.comments)}</div>
+                  <div class="text-[10px] text-amber-400/80 font-mono">+${post.ratesPerSec.comments}/sec</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-violet-400/35 col-span-2 sm:col-span-2">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold">🌟 Subscribers / Followers</div>
+                  <div class="font-mono font-extrabold text-sm sm:text-base text-violet-300 mt-0.5">${formatExactNumber(post.metrics.subscribers)}</div>
+                  <div class="text-[10px] text-violet-400/80 font-mono">+${post.ratesPerSec.subscribers}/sec • Lifetime Permanent Lock</div>
+                </div>
+              </div>
+
+              ${mediaGalleryHtml}
+
+              <div class="mt-3 pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-emerald-300 font-semibold">🔒 Permanent Lifetime • Never Resets • No Delete</span>
+                <button type="button" onclick="speakPostStatus('${post.id}')" class="btn btn-sm rounded-full px-3 py-1 text-xs font-bold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40 hover:bg-fuchsia-500/30">
+                  🔊 AI Voice Read Stats
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: SocialBlade Investment Era Graph + AI Face Revealer Reactors -->
+          <div class="col-lg-6 space-y-4">
+            <div class="vr-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div>
+                  <h3 class="font-display text-base sm:text-lg font-bold text-emerald-300 m-0">
+                    📈 SocialBlade Investment Era Graph (Always Rising)
+                  </h3>
+                  <p class="text-xs text-slate-400 m-0">
+                    Continuous momentum & valuation trajectory across every era.
+                  </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  ERA GRADE: CHAOS-S++
+                </span>
+              </div>
+
+              <div class="w-full h-48 rounded-xl bg-slate-950/90 border border-slate-800 p-2">
+                <canvas id="investment-era-canvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+
+            <div class="vr-card">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div>
+                  <h3 class="font-display text-base sm:text-lg font-bold text-cyan-300 m-0">
+                    🎭 AI Face Revealer Reactors (Comments • Feeds • News)
+                  </h3>
+                  <p class="text-xs text-slate-400 m-0">
+                    Click any reactor profile to view their background, app usage, and live activity.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
+                ${reactorsHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      drawInvestmentEraChart(post);
+    }
+
+    function drawInvestmentEraChart(post) {
+      const canvas = document.getElementById('investment-era-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(240, rect.width * dpr);
+      canvas.height = Math.max(140, rect.height * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const pts = (post.historyPoints && post.historyPoints.length >= 2)
+        ? post.historyPoints
+        : [
+            { label: 'START', value: post.metrics.views * 0.8 },
+            { label: 'NOW', value: post.metrics.views }
+          ];
+
+      const minVal = Math.min(...pts.map(p => p.value));
+      const maxVal = Math.max(...pts.map(p => p.value));
+      const span = Math.max(1, maxVal - minVal);
+
+      const padLeft = 14;
+      const padRight = 14;
+      const padTop = 18;
+      const padBottom = 24;
+      const plotW = Math.max(20, w - padLeft - padRight);
+      const plotH = Math.max(20, h - padTop - padBottom);
+
+      // Subtle grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const gy = padTop + (plotH * g) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, gy);
+        ctx.lineTo(w - padRight, gy);
+        ctx.stroke();
+      }
+
+      const coords = pts.map((p, i) => {
+        const x = padLeft + (plotW * i) / Math.max(1, pts.length - 1);
+        const norm = (p.value - minVal) / span;
+        const y = padTop + plotH - norm * plotH;
+        return { x, y, label: p.label, value: p.value };
+      });
+
+      // Area fill gradient
+      const areaGrad = ctx.createLinearGradient(0, padTop, 0, h - padBottom);
+      areaGrad.addColorStop(0, 'rgba(0, 255, 170, 0.35)');
+      areaGrad.addColorStop(0.6, 'rgba(0, 229, 255, 0.14)');
+      areaGrad.addColorStop(1, 'rgba(157, 78, 221, 0.0)');
+
+      ctx.beginPath();
+      ctx.moveTo(coords[0].x, h - padBottom);
+      coords.forEach(c => ctx.lineTo(c.x, c.y));
+      ctx.lineTo(coords[coords.length - 1].x, h - padBottom);
+      ctx.closePath();
+      ctx.fillStyle = areaGrad;
+      ctx.fill();
+
+      // Rising curve line
+      const lineGrad = ctx.createLinearGradient(padLeft, 0, w - padRight, 0);
+      lineGrad.addColorStop(0, '#00ffaa');
+      lineGrad.addColorStop(0.5, '#00e5ff');
+      lineGrad.addColorStop(1, '#ff2a85');
+
+      ctx.beginPath();
+      coords.forEach((c, idx) => {
+        if (idx === 0) ctx.moveTo(c.x, c.y);
+        else ctx.lineTo(c.x, c.y);
+      });
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Latest point dot
+      const lastPt = coords[coords.length - 1];
+      ctx.beginPath();
+      ctx.arc(lastPt.x, lastPt.y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#00ffaa';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px monospace';
+      ctx.fillText(coords[0].label, padLeft, h - 7);
+      ctx.fillStyle = '#00ffaa';
+      ctx.textAlign = 'right';
+      ctx.fillText(`PEAK: ${formatExactNumber(post.metrics.views)}`, w - padRight, h - 7);
+      ctx.textAlign = 'left';
+    }
+
+    function openReactorProfileModal(postId, reactorId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const reactor = (post.reactors || []).find(r => r.id === reactorId);
+      if (!reactor) return;
+
+      const body = document.getElementById('reactor-modal-body');
+      if (!body) return;
+
+      const elapsedSec = Math.max(0, (Date.now() - post.createdAt) / 1000);
+      const liveReactions = reactor.baseReactions + Math.floor(elapsedSec * reactor.ratePerSec);
+
+      body.innerHTML = `
+        <div class="p-3 rounded-2xl bg-slate-950/90 border border-cyan-400/30">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pb-3 border-b border-slate-800">
+            ${generateAIFaceRevealerSVG(reactor.id, 92)}
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="font-display text-xl font-bold text-white m-0">${escapeHTML(reactor.name)}</h4>
+                <span class="font-mono text-xs text-cyan-300">${escapeHTML(reactor.handle)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  ✓ AI FACE REVEALER VERIFIED
+                </span>
+              </div>
+              <div class="text-xs text-slate-300 mt-1">
+                📍 Location: <strong>${escapeHTML(reactor.city)}</strong> • 📱 Primary App: <strong class="text-cyan-300">${escapeHTML(reactor.appUsed)}</strong> • Stream: <strong class="text-amber-300">${escapeHTML(reactor.channelType)}</strong>
+              </div>
+              <div class="text-xs font-mono text-emerald-300 mt-1">
+                ⚡ Cumulative Engagement Contribution: ${formatExactNumber(liveReactions)} (+${reactor.ratePerSec}/sec)
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 space-y-2.5">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Profile & Background</div>
+              <p class="text-sm text-slate-200 mt-1 mb-0">${escapeHTML(reactor.bio)}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="text-xs font-bold text-emerald-300 mb-1">Latest Reaction on “${escapeHTML(post.title)}”</div>
+              <p class="text-xs sm:text-sm text-slate-100 m-0">“${escapeHTML(reactor.commentText)}”</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modalEl = document.getElementById('reactorProfileModal');
+      if (modalEl) {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      }
+      speakChaosAI(`Inspecting AI Face Revealer profile for ${reactor.name} from ${reactor.city}, active on ${reactor.appUsed}.`, 'auto');
+    }
+
+    function speakPostStatus(postId) {
+      const post = state.posts.find(p => p.id === postId) || getCurrentPortalPost();
+      if (!post) return;
+      speakChaosAI(
+        `Post by ${post.accountName}, ${post.title}, now has ${formatExactNumber(post.metrics.views)} views, ${formatExactNumber(post.metrics.likes)} likes, ${formatExactNumber(post.metrics.shares)} shares, ${formatExactNumber(post.metrics.comments)} comments, and ${formatExactNumber(post.metrics.subscribers)} subscribers. Rising permanently forever.`,
+        'auto'
+      );
+    }
+
+    // =======================================================================
+    // 13. PUBLISH HISTORY LIST (NO DELETE BUTTONS, PERMANENT)
+    // =======================================================================
+    function renderPublishHistory() {
+      const container = document.getElementById('publish-history-container');
+      if (!container) return;
+
+      const q = (document.getElementById('history-search-input')?.value || '').trim().toLowerCase();
+      const filtered = state.posts.filter(p => {
+        if (!q) return true;
+        return (
+          (p.title || '').toLowerCase().includes(q) ||
+          (p.url || '').toLowerCase().includes(q) ||
+          (p.accountName || '').toLowerCase().includes(q) ||
+          (p.accountHandle || '').toLowerCase().includes(q) ||
+          (p.files || []).some(f => (f.name || '').toLowerCase().includes(q))
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-950/75 text-slate-400 text-xs text-center">No published history items match your filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((p, idx) => {
+        const filesSummary = (p.files && p.files.length)
+          ? p.files.map(f => `<span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-400/25 text-[11px] font-mono">${escapeHTML(f.name)}</span>`).join(' ')
+          : `<span class="text-[11px] text-slate-500">Link / Post Entry</span>`;
+
+        return `
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-fuchsia-400/50 transition flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold text-fuchsia-300">#${idx + 1}</span>
+                <span class="font-bold text-sm sm:text-base text-white truncate">${escapeHTML(p.title)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                  ${escapeHTML(p.accountHandle)}
+                </span>
+              </div>
+              <div class="text-xs text-cyan-300 break-all">${escapeHTML(p.url)}</div>
+              <div class="text-[11px] text-slate-400 font-mono">Published: ${formatTimestamp(p.createdAt)} • Permanent Lock (No Delete)</div>
+              <div class="flex flex-wrap gap-1.5 pt-1">${filesSummary}</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="text-right font-mono text-xs">
+                <div class="text-emerald-300 font-bold">👁️ ${formatExactNumber(p.metrics.views)} views</div>
+                <div class="text-cyan-300">❤️ ${formatExactNumber(p.metrics.likes)} likes • 🌟 ${formatExactNumber(p.metrics.subscribers)} subs</div>
+              </div>
+              <button
+                type="button"
+                onclick="jumpToPostInPortal('${p.id}')"
+                class="btn btn-sm rounded-full px-3.5 py-1.5 text-xs font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-300 border-0 glow-btn-2s"
+              >
+                Open in Portal ↓
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToPostInPortal(postId) {
+      state.activePortalPostId = postId;
+      saveState();
+      renderActivePortal();
+      document.getElementById('active-engagement-portal')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =======================================================================
+    // 14. 100 ACCOUNTS NETWORK RENDERER (ALL APPS & FUTURE APPS)
+    // =======================================================================
+    function renderHundredAccounts() {
+      const grid = document.getElementById('hundred-accounts-grid');
+      if (!grid) return;
+
+      const catFilter = document.getElementById('hundred-app-filter')?.value || 'ALL';
+      const q = (document.getElementById('hundred-search-input')?.value || '').trim().toLowerCase();
+
+      const items = state.hundredAccounts.filter(acc => {
+        if (catFilter !== 'ALL' && acc.category !== catFilter) return false;
+        if (!q) return true;
+        return (
+          acc.name.toLowerCase().includes(q) ||
+          acc.handle.toLowerCase().includes(q) ||
+          acc.appName.toLowerCase().includes(q) ||
+          acc.categoryLabel.toLowerCase().includes(q)
+        );
+      });
+
+      grid.innerHTML = items.map(acc => {
+        const futureTag = acc.isFutureApp
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30">🔮 FUTURE APP</span>`
+          : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">${escapeHTML(acc.appName)}</span>`;
+
+        return `
+          <div class="p-3 rounded-xl bg-slate-950/85 border border-slate-800 hover:border-amber-400/50 transition flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              ${generateAIFaceRevealerSVG(acc.id, 42)}
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-white truncate">${escapeHTML(acc.name)}</div>
+                <div class="font-mono text-[11px] text-slate-400 truncate">${escapeHTML(acc.handle)}</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              ${futureTag}
+              <span class="font-mono text-[10px] text-emerald-300">+${acc.viewsPerSec}v/s</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1 text-center pt-1.5 border-t border-slate-800/80 font-mono text-[10px]">
+              <div>
+                <div class="text-slate-500">VIEWS</div>
+                <div class="text-emerald-300 font-bold">${formatExactNumber(acc.views)}</div>
+              </div>
+              <div>
+                <div class="text-slate-500">LIKES</div>
+                <div class="text-cyan-300 font-bold">${formatExactNumber(acc.likes)}</div>
+              </div>
+              <div>
+                <div class="text-slate-500">SUBS</div>
+                <div class="text-amber-300 font-bold">${formatExactNumber(acc.subscribers)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =======================================================================
+    // 15. HERO TELEMETRY, NAVBAR & AUDIT LOG RENDERERS
+    // =======================================================================
+    function renderNavbarAndHeroTelemetry() {
+      const sel = document.getElementById('navbar-profile-select');
+      const activeAcc = getActiveAccount();
+
+      if (sel && activeAcc) {
+        sel.innerHTML = state.accounts.map(a =>
+          `<option value="${a.id}" ${a.id === activeAcc.id ? 'selected' : ''}>${escapeHTML(a.name)} (${escapeHTML(a.handle)})</option>`
+        ).join('');
+        sel.value = activeAcc.id;
+        sel.onchange = (e) => switchActiveAccount(e.target.value);
+      }
+
+      const formBadge = document.getElementById('form-active-profile-badge');
+      if (formBadge && activeAcc) {
+        formBadge.textContent = `${activeAcc.name} (${activeAcc.handle})`;
+      }
+
+      const heroAccCard = document.getElementById('hero-active-account-card');
+      if (heroAccCard && activeAcc) {
+        heroAccCard.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${generateAIFaceRevealerSVG(activeAcc.id, 48)}
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">${escapeHTML(activeAcc.name)}</div>
+              <div class="font-mono text-[11px] text-emerald-300 truncate">${escapeHTML(activeAcc.handle)}</div>
+              <div class="text-[11px] text-slate-400 truncate">${escapeHTML(activeAcc.niche || 'Chaos Creator')}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      let sumViews = 0;
+      let sumLikes = 0;
+      state.posts.forEach(p => {
+        sumViews += Number(p.metrics?.views || 0);
+        sumLikes += Number(p.metrics?.likes || 0);
+      });
+      state.hundredAccounts.forEach(a => {
+        sumViews += Number(a.views || 0);
+        sumLikes += Number(a.likes || 0);
+      });
+
+      const elViews = document.getElementById('hero-total-views');
+      const elLikes = document.getElementById('hero-total-likes');
+      const elPosts = document.getElementById('hero-total-posts');
+      const elAccs = document.getElementById('hero-total-accounts');
+      const elClock = document.getElementById('live-clock-readout');
+
+      if (elViews) elViews.textContent = formatExactNumber(sumViews);
+      if (elLikes) elLikes.textContent = formatExactNumber(sumLikes);
+      if (elPosts) elPosts.textContent = formatExactNumber(state.posts.length);
+      if (elAccs) elAccs.textContent = formatExactNumber(100 + state.accounts.length);
+      if (elClock) elClock.textContent = formatTimestamp(Date.now());
+    }
+
+    function renderAuditLog() {
+      const container = document.getElementById('audit-log-container');
+      if (!container) return;
+      container.innerHTML = state.auditLogs.map(item => `
+        <div class="py-1 border-b border-slate-800/70 text-slate-300">
+          <span class="text-emerald-400">[${formatTimestamp(item.timestamp)}]</span>
+          <span>${escapeHTML(item.message)}</span>
+        </div>
+      `).join('');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderAllUI() {
+      renderNavbarAndHeroTelemetry();
+      renderActivePortal();
+      renderAccountList();
+      renderPublishHistory();
+      renderHundredAccounts();
+      renderAuditLog();
+    }
+
+    // =======================================================================
+    // 16. REAL-TIME EVERY-SECOND LIFETIME TICK LOOP
+    // =======================================================================
+    renderAllUI();
+
+    setInterval(() => {
+      advanceEngagementByElapsedTime(Date.now());
+      saveState();
+      renderNavbarAndHeroTelemetry();
+      const currentPost = getCurrentPortalPost();
+      if (currentPost) {
+        drawInvestmentEraChart(currentPost);
+      }
+      renderActivePortal();
+      renderPublishHistory();
+      renderHundredAccounts();
+    }, 1000);
+
+    window.addEventListener('resize', () => {
+      const currentPost = getCurrentPortalPost();
+      if (currentPost) drawInvestmentEraChart(currentPost);
+    });
+  </script>
+</body>
+</html>
